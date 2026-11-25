@@ -406,6 +406,9 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   +7, +14, +28 and +56. If a problem still has reviews queued when it is marked green, the page asks once: keep the reminders
   (the default, also for the due review, which is completed either way), remove them, or cancel. Only a reset to
   unattempted always clears the queue, and yellow or red restart the schedule from today.
+- **[built] A problem that runs out of reviews gets one more, 35 days out.** When marking a problem completes its last
+  pending review, `ensureFollowUpReview` adds a review at today + 35 days (`FOLLOW_UP_DAYS`), so nothing falls off the
+  schedule. Skipped when the user chose to drop the queue, when the problem is reset, and when the 12-review cap is hit.
 - **[built] `normalizeStriver` lives in `lib/striver-normalize.ts`**, not the `"use client"` store: a server route
   importing a function from a client module receives a reference stub, not the function.
 - **[built] Model-written interview questions go on the 28-day review only, once per problem.** The cron asks for
@@ -472,6 +475,8 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 ---
 
 ## Changelog
+
+- **2026-11-25:** Striver: finishing a problem's last review schedules another 35 days later.
 
 - **2026-11-19:** Striver: the schedule dialog lists a problem's reviews and adds or removes them one at a time, for
   mastered problems too. Reviews now carry their own gap, so the email labels survive edits.

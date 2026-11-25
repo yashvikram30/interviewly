@@ -5,6 +5,7 @@ import {
   addReview,
   createScheduleForProblem,
   daysBetween,
+  ensureFollowUpReview,
   questionReview,
   removeReview,
   reviewDays,
@@ -316,5 +317,22 @@ describe("reviews set by hand", () => {
     expect(questionReview(yellow, [7, 28, 56])?.stage).toBe(1);
     const red = [0, 1, 2, 3].map((stage) => rev({ status: "red", stage, dueDate: `2026-12-0${stage + 1}`, days: undefined }));
     expect(questionReview(red, [7, 14, 28, 56])?.stage).toBe(2);
+  });
+});
+
+describe("ensureFollowUpReview", () => {
+  const today = new Date(2026, 10, 25);
+  const done = { problemId: 1, status: "yellow", stage: 0, dueDate: "2026-11-25", scheduledFor: "2026-11-25", completed: true, days: 7 } as const;
+
+  it("adds a review 35 days out when none is pending", () => {
+    const out = ensureFollowUpReview([{ ...done }], 1, "yellow", today);
+    expect(out).toHaveLength(2);
+    expect(out[1]).toMatchObject({ dueDate: "2026-12-30", completed: false, stage: 1, days: 35 });
+  });
+
+  it("does nothing while a review is pending or the problem is unattempted", () => {
+    const pending = { ...done, stage: 1, completed: false };
+    expect(ensureFollowUpReview([done, pending], 1, "yellow", today)).toHaveLength(2);
+    expect(ensureFollowUpReview([done], 1, "unattempted", today)).toHaveLength(1);
   });
 });
