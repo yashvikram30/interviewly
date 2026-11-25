@@ -4,6 +4,7 @@ import { normalizeStriver } from "./striver-normalize";
 import {
   addReview,
   createScheduleForProblem,
+  ensureFollowUpReview,
   removeReview,
   rescheduleMissedReviews,
   toDateString,
@@ -57,12 +58,19 @@ export function setProblemStatus(
   );
 
   // If there was an active review due today or overdue for this problem, mark it as completed
-  const finalReviews = updatedReviews.map((r) => {
+  let completedOne = false;
+  let finalReviews = updatedReviews.map((r) => {
     if (r.problemId === problemId && !r.completed && r.dueDate <= todayStr) {
+      completedOne = true;
       return { ...r, completed: true, completedAt: now };
     }
     return r;
   });
+
+  // That was the last review: schedule one more 35 days out (unless the user just chose to drop the queue).
+  if (completedOne && !clearPending) {
+    finalReviews = ensureFollowUpReview(finalReviews, problemId, status, new Date(now));
+  }
 
   store.set({ ...cur, statuses, reviews: finalReviews });
 }

@@ -125,6 +125,25 @@ export function addReview(
   return { reviews: [...reviews, review], added: true };
 }
 
+/** When a problem runs out of reviews, one more is scheduled this many days from today. */
+export const FOLLOW_UP_DAYS = 35;
+
+/**
+ * If a problem has no pending review left, adds one FOLLOW_UP_DAYS from today. Does nothing when it still has a
+ * pending review or is unattempted.
+ */
+export function ensureFollowUpReview(
+  reviews: ScheduledReview[],
+  problemId: number,
+  status: ProblemStatus,
+  today: Date,
+): ScheduledReview[] {
+  if (status === "unattempted") return reviews;
+  if (reviews.some((r) => r.problemId === problemId && !r.completed)) return reviews;
+  const todayStr = toDateString(today);
+  return addReview(reviews, problemId, status, toDateString(addDays(today, FOLLOW_UP_DAYS)), todayStr).reviews;
+}
+
 /** Removes one review of a problem, finished or not. */
 export function removeReview(reviews: ScheduledReview[], problemId: number, stage: number): ScheduledReview[] {
   return reviews.filter((r) => !(r.problemId === problemId && r.stage === stage));
