@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCurriculum } from "@/lib/curriculum";
+import { allScenarios } from "@/lib/debug";
 import { PRERENDER_WEEKS } from "@/lib/day-steps";
 import { FOUNDATION_DAYS, foundationHref } from "@/data/foundations";
 import { SITE_URL } from "@/lib/site";
@@ -16,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     at("/", 1),
     at("/debug", 0.9),
     at("/plan", 0.9),
+    ...allScenarios().map((s) => at(`/cases/${s.id}`, 0.7)),
     at("/striver", 0.8),
     at("/machine-coding", 0.8),
     at("/foundations", 0.7),

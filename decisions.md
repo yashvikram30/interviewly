@@ -483,11 +483,15 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 - **[built] Canonical URLs and structured data.** The root layout sets `alternates.canonical: "./"` and a keyword
   title and description. The home page emits Organization, WebSite and Course JSON-LD (`jsonLd()` in `lib/site.ts`
   escapes `<`). `SITE_URL` in `lib/site.ts` reads `NEXT_PUBLIC_SITE_URL`.
+- **[built] Public case pages at `/cases/[id]`** (in the `(debug)` group): symptom, failing test, level, domain, related
+  cases and a "Try this case" link to the workbench, with LearningResource and breadcrumb JSON-LD. They never show the
+  root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
 - **[open] Custom domain.** The site is on `daybookcs.vercel.app`; set `NEXT_PUBLIC_SITE_URL` when a domain exists.
 - **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
 
 ## Changelog
 
+- **2026-12-07:** Added crawlable case pages at `/cases/[id]` and listed them in the sitemap.
 - **2026-12-07:** Added section 15 (SEO): robots, sitemap, manifest, canonicals, JSON-LD, noindex on private pages.
 - **2026-11-25:** Striver: finishing a problem's last review schedules another 35 days later.
 

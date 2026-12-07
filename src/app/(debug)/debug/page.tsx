@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { DebugList } from "@/components/debug/debug-list";
 import { allScenarios, DOMAIN_LABEL } from "@/lib/debug";
@@ -33,6 +34,19 @@ export default function DebugPage() {
       <Suspense fallback={<div aria-busy="true" />}>
         <DebugList scenarios={scenarios} labels={DOMAIN_LABEL} />
       </Suspense>
+      <nav aria-label="All cases" className="dbg-muted" style={{ marginTop: 48 }}>
+        <h2>Every case</h2>
+        <ul>
+          {allScenarios().map((s) => (
+            <li key={s.id}>
+              <Link className="dbg-link" href={`/cases/${s.id}`}>
+                {s.title}
+              </Link>{" "}
+              · {DOMAIN_LABEL[s.domain]}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </article>
   );
 }
