@@ -765,3 +765,8 @@
   gap: 12px;
   margin-top: 28px;
 }
+.plt-prose h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  margin: 28px 0 6px;
+}

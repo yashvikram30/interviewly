@@ -493,12 +493,16 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   (`publicSlug` in `lib/striver-public.ts`). The tracker (`/striver`), the drill and `/machine-coding` redirect to
   sign-in, so they are not in the sitemap. `robots.ts` must not disallow `/striver`: it is a prefix rule and would
   also block `/striver-sheet`.
+- **[built] Public machine-coding syllabus** at `/machine-coding-course` (in `(platform)`): the five-step problem loop, the
+  three levels with their phases, items and gates, all read from `data/machine-coding.ts`. It links to the gated
+  `/machine-coding` tracker. Resource links are left off the page on purpose.
 - **[built] Domain: `interviewly.app`** is the default `SITE_URL` (override with `NEXT_PUBLIC_SITE_URL`). The old
   `daybookcs.vercel.app` should redirect to it; set the new domain as primary in Vercel.
 - **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
 
 ## Changelog
 
+- **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.
 - **2026-12-07:** The social cards (`opengraph-image.tsx`, `twitter-image.tsx`) are now drawn in code from `lib/og.tsx`, replacing
   the old PNG screenshots that still said "Daybook". Change the name or tagline there.
