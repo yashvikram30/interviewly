@@ -494,6 +494,8 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-07:** Renamed the remaining Rebase/Daybook strings (package name, product title, repo URL). Storage keys
+  (`csplan.*`) and the `daybook` database name are unchanged on purpose: renaming them would orphan saved progress.
 - **2026-12-07:** Bought `interviewly.app`; it is now the default site URL for canonicals, sitemap and robots.
 - **2026-12-07:** The app is renamed from Rebase to Interviewly (a git term made "Rebase" hard to rank for). `SITE_NAME` in
   `lib/site.ts` and `PLATFORM` in `lib/products.ts` hold the name. The random-case hash seed still says `rebase-random`
