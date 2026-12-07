@@ -494,6 +494,8 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-07:** The social cards (`opengraph-image.tsx`, `twitter-image.tsx`) are now drawn in code from `lib/og.tsx`, replacing
+  the old PNG screenshots that still said "Daybook". Change the name or tagline there.
 - **2026-12-07:** Renamed the remaining Rebase/Daybook strings (package name, product title, repo URL). Storage keys
   (`csplan.*`) and the `daybook` database name are unchanged on purpose: renaming them would orphan saved progress.
 - **2026-12-07:** Bought `interviewly.app`; it is now the default site URL for canonicals, sitemap and robots.
