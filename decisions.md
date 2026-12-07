@@ -488,12 +488,18 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
 - **[built] Guide page `/guides/ai-enabled-coding-interview`** (in `(platform)`): what the round is, what interviewers look
   for, a routine and links to example cases. Article and breadcrumb JSON-LD, in the sitemap and the home footer.
+- **[built] Public Striver pages** at `/striver-sheet` (index by topic) and `/striver-sheet/[slug]` (179 problems), from
+  `striver-180.json` plus the drill notes (idea, brute force, complexity, pitfall). URL slugs drop apostrophes
+  (`publicSlug` in `lib/striver-public.ts`). The tracker (`/striver`), the drill and `/machine-coding` redirect to
+  sign-in, so they are not in the sitemap. `robots.ts` must not disallow `/striver`: it is a prefix rule and would
+  also block `/striver-sheet`.
 - **[built] Domain: `interviewly.app`** is the default `SITE_URL` (override with `NEXT_PUBLIC_SITE_URL`). The old
   `daybookcs.vercel.app` should redirect to it; set the new domain as primary in Vercel.
 - **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
 
 ## Changelog
 
+- **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.
 - **2026-12-07:** The social cards (`opengraph-image.tsx`, `twitter-image.tsx`) are now drawn in code from `lib/og.tsx`, replacing
   the old PNG screenshots that still said "Daybook". Change the name or tagline there.
 - **2026-12-07:** Renamed the remaining Rebase/Daybook strings (package name, product title, repo URL). Storage keys
