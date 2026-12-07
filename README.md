@@ -1,103 +1,51 @@
 # Interviewly
 
-Practice for AI-enabled engineering interviews, and a free 16-week course on how computers work, taught in Python. Interviewly is one Next.js app with three products:
+**Crack the AI-enabled coding interview.** Fix real broken code, judge an AI's patches, and learn how computers actually work. Free, open source, and nothing to install.
 
-- **Learn.** A 64-day course: each day has a short lesson, curated links, a small build, an engineering step and a check, plus revision cards, linked notes and a schedule that adapts when you fall behind.
-- **Debug.** 42 broken programs with failing tests (16 easy, 21 medium, 5 hard). Seven of them break in three separate ways at once, so several tests fail for different reasons, as in a real round. Fix them in an in-browser editor that runs Python, or read an agent's session and decide whether you would approve its patch. An assistant gives hints (never the fix), and a mentor report reviews how you worked at the end.
-
-- **Striver.** A tracker for the Striver 180 DSA sheet, for signed-in users. Mark each problem green, yellow or red; yellow and red queue spaced reviews (yellow at 7, 28 and 56 days, red at 7, 14, 28 and 56) that move to quieter days when you miss them. Click the count under a problem's date to see its reviews and add or remove them one at a time (mastered problems too), or replace them all with a preset or your own days, e.g. 3, 10, 30. You can add your own problems to any section, and they sync with your progress. A daily email lists what is due.
-- **Machine coding.** A three-level course (SDE-1, SDE-2, Beyond) with 65 items: OOP, SOLID, the patterns that matter, concurrency, persistence and 31 timed problems. Each problem is a five-step loop (cold attempt, compare, refactor, rewrite in your other language at day 7, timed re-attempt at day 28). Tick things to move the progress ring, phase bars, streak and the "Up next" card; revisits show up when they come due. Open to everyone, and synced to your account when you sign in.
-
-Progress, revision cards and notes live in your browser first, and sync to your account if you sign in.
+**[interviewly.app](https://interviewly.app)** · [Try a broken case](https://interviewly.app/debug) · [See the course](https://interviewly.app/plan)
 
 [![Interviewly promo preview](docs/promo.gif)](video/renders/video.mp4)
 
-_Click the preview to open the full 26-second promo ([video/renders/video.mp4](video/renders/video.mp4))._
+## Why Interviewly
 
-## Debug
+More companies now let you use an AI assistant in the coding round. The question has changed from "can you write this?" to "can you tell when the code in front of you is wrong?" Interviewly trains exactly that, and builds the fundamentals underneath it.
 
-- **Cases** is a table you can search and filter by topic, difficulty and status, with solved progress for Easy, Medium and Hard.
-- **Workbench:** a CodeMirror editor, a test runner (the failing test and a hidden regression suite), a terminal and a diff of your changes. Python runs in the browser, so nothing you write runs on the server.
-- **Review mode:** read what an agent did, run its patch against both suites, then approve or request changes. The answer is revealed afterwards.
-- **Assistant:** a limited chat (12 messages and 45 minutes a round). It answers only what you ask, uses only that case's code and test output, and gets slightly more specific each time you ask for help, but never writes the fix. Greetings get a short reply with no code. Each time you open a case the conversation starts fresh, for you and for the assistant (the hint level resets too). The message budget of the round and the timeline used for the review are kept.
-- **Mentor report:** after you finish a round, a reviewer reads the chat, the timeline and what you changed and writes feedback.
-- **Random draw:** a case with its title and topic hidden until you finish.
+- **No account needed to start.** Open a case and begin. Sign in later if you want your progress saved across devices.
+- **Runs in your browser.** Python runs on your machine, so there is nothing to set up.
+- **Free.** No paywall on the practice or the course.
 
-## Striver
+## What you can do
 
-- **Sheet:** the 180 problems by section and subtopic, with a status menu, notes and links to the problem, video and article. Filter by topic and status.
-- **Add a problem:** the dialog puts it in an existing or new section and subtopic. A number such as `18.1` sorts right after #18. Difficulty is easy, medium, hard or core, and the three links are optional but must start with `http://` or `https://`. Custom problems live in the synced Striver store, so the daily email sees them. Deleting one also removes its status, notes and queued reviews.
-- **Reviews:** marking a problem green keeps its queued reviews unless you choose to drop them.
-- **Daily drill (`/striver/drill`):** short recall cards for problems you have attempted: say the idea, name the pattern, pick the time and space complexity. Weak problems and missed cards come up more often. The cards are a static bank (`npm run drill:build` regenerates gaps), so no model call happens while you drill.
-- **Daily email:** a Vercel cron (`/api/cron/reminders`, 00:00 UTC) emails each signed-in user the problems due, to the account's own address. It adds model-written follow-up questions and variations on a problem's 28-day review, once per problem. If `TOKEN_API_KEY` is missing or the call fails after retries, the email still goes out without them and the next run tries again. Users can turn it off on the page, and `POST /api/striver/test-reminder` sends a sample to yourself.
+### Debug: practise the AI-enabled round
 
-The email needs `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` and `CRON_SECRET` as well.
+42 broken programs, each with a failing test, across concurrency, databases, caching, RAG and more. For each one you:
 
-## Run it locally
+1. **Reproduce** the failure and read what the test says.
+2. **Say what you think is wrong** before anyone helps.
+3. **Make the smallest fix** and run the hidden regression suite to check you broke nothing.
 
-You need Node.js 20 or later.
+You can also switch to **review mode**: read what an AI agent did, run its patch, and decide whether you would approve it. An assistant gives hints but never the fix, and a mentor report reviews how you worked once you finish. There is a **random round** that hides the title and topic until you are done.
 
-```bash
-npm install
-cp .env.example .env.local   # then fill it in (see below)
-npm run dev                  # http://localhost:3000
-```
+Every case has its own page you can read first, such as [Double Withdrawal](https://interviewly.app/cases/account-lost-update). New here? Start with the [guide to preparing for the AI-enabled coding interview](https://interviewly.app/guides/ai-enabled-coding-interview).
 
-The course content works without any configuration. Signing in, sync and the Debug assistant need the environment variables below.
+### Learn: how computers really work
 
-| Variable                                                         | Used for                                                                             |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `MONGODB_URI`, `MONGODB_DB`                                      | Synced progress and notes, assistant limits and analytics (MongoDB Atlas)            |
-| `AUTH_SECRET`                                                    | Auth.js session signing and the assistant's round token (`openssl rand -base64 33`)  |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                           | Google sign-in. The redirect URI is `<site>/api/auth/callback/google`                |
-| `AUTH_URL`                                                       | Only when not hosting on Vercel: the public URL                                      |
-| `ANALYTICS_OWNER_EMAIL`                                          | Google email(s) allowed to open `/analytics` (comma-separated)                       |
-| `TOKEN_API_KEY`                                                  | The assistant's model gateway (Token Harbor, OpenAI-compatible)                      |
-| `TOKEN_BASE_URL`, `TOKEN_MODEL`                                  | Optional. Default `https://tokenharbor.ai/v1` and `deepseek-v4.1-flash:free`         |
-| `TOKEN_REVIEW_MODEL`                                             | Optional. The model for the mentor report                                            |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Optional. Sending the Striver daily email                                            |
-| `CRON_SECRET`                                                    | Optional. Authorises the cron request to `/api/cron/reminders`                       |
-| `DEBUG_DAILY_TOKEN_BUDGET`                                       | Optional. Tokens the assistant may use per UTC day, across everyone (default 400000) |
+A 16-week course in Python, 64 short days. Each day has a lesson, a small build, an engineering habit and a check. It starts at the machine and ends with an AI system you built yourself. Revision cards come from what you are about to forget, notes link to each other, and if you fall behind the schedule moves from today without touching what you finished.
 
-Of the `TOKEN_*` variables only `TOKEN_API_KEY` is needed; the rest have defaults. `AUTH_SECRET` and `TOKEN_API_KEY` must both be set for the assistant. Without them the chat says "Agent chat is not configured." On a host such as Vercel, set the variables for the right environment and redeploy, since changes only apply to new deployments.
+### Striver 180: never forget a pattern you solved
 
-If `mongodb+srv://` fails locally with `querySrv EREFUSED`, your network's DNS is refusing SRV lookups. Switch to a public DNS server (8.8.8.8 or 1.1.1.1), or use Atlas's standard `mongodb://` connection string. The assistant needs MongoDB for its message limits, so it shows "temporarily unavailable" while this is broken.
+Mark each problem of Striver's 180-problem DSA sheet green, yellow or red. Yellow and red problems come back on a spaced schedule, and a daily email tells you what is due. A daily drill asks you to recall the idea, name the pattern and pick the complexity. Every problem has a [public page](https://interviewly.app/striver-sheet) with the idea, the brute force, the complexity and the common mistake.
 
-## Deploying
+### Machine coding: build it in 90 minutes
 
-The app deploys to Vercel from `main`. Only the first two weeks of lesson pages are prerendered (`PRERENDER_WEEKS` in `src/lib/day-steps.ts`); later days render on first visit and are cached. This keeps a build's output near 90 MB instead of about 230 MB, which matters because Vercel keeps every deployment. Set a short Deployment Retention in the project settings too.
+A three-level course (SDE-1, SDE-2, Beyond) covering OOP, SOLID, design patterns, concurrency and 31 timed problems. Each problem is a loop: attempt it cold, compare, refactor, rewrite it in your other language a week later, then redo it under time.
 
-## Analytics
+## Your data
 
-`/analytics` is a private dashboard for the site owner: page views, unique and returning visitors, sessions, top pages, referrers, countries, devices, and a list of who visited (the name and email of signed-in visitors, a short id for everyone else). Anyone who is not signed in as `ANALYTICS_OWNER_EMAIL` gets a 404.
+Progress, revision cards and notes live in your browser first and sync to your account if you sign in. Python you write in Debug runs in your browser, never on a server. Analytics are first-party only: no third-party trackers, no IP addresses stored, and Do Not Track is respected.
 
-- Views are sent from the browser to `/api/track` and stored in a `visits` collection in the same MongoDB database, then expire after about 13 months. No third party is involved.
-- Recorded per view: path, referrer host (first page of a session), country and city from Vercel's IP headers, browser, OS, device type, and the account when signed in. IP addresses and query strings are not stored.
-- Skipped: bots, Do Not Track and Global Privacy Control, the owner's own signed-in visits (stored but hidden), and `next dev` (set `ANALYTICS_TRACK_DEV=1` to include it).
+## Build, run or contribute
 
-## Scripts
+Interviewly is open source. If you want to run it yourself, change a case or add content, the setup, environment variables and project layout are in the **[development guide](docs/development.md)**. The reasoning behind the technical choices is in [decisions.md](decisions.md).
 
-| Command              | Does                                                      |
-| -------------------- | --------------------------------------------------------- |
-| `npm run dev`        | start the dev server                                      |
-| `npm run build`      | production build                                          |
-| `npm run lint`       | ESLint                                                    |
-| `npm run typecheck`  | TypeScript check                                          |
-| `npm test`           | Vitest                                                    |
-| `npm run data:build` | regenerate `src/data/curriculum.json` from `data/legacy/` |
-
-## Where things live
-
-- `data/notes/<day>.md`: the lesson text for each day (`w3d2` is week 3, day 2; `f2d1` is foundations week 2, day 1). Sections start with `@@ learn`, `@@ build`, `@@ dsa`, `@@ engineering` and `@@ check`.
-- `data/legacy/*.js`: the plan's structure, links and exercises. After editing, run `npm run data:build`.
-- `data/debug/`: the Debug cases. The answer key never leaves the server.
-- `src/data/revision/`: revision questions and cards.
-- `src/app/(learn)`, `(debug)`, `(workbench)`, `(account)`, `(platform)`: one route group per area, so each brings its own shell.
-- `src/app/machine-coding`, `src/components/machine-coding`, `src/data/machine-coding.ts`, `src/lib/mc-*.ts`: the machine-coding course, its curriculum data, store and progress maths.
-- `src/app/striver`, `src/components/striver`, `src/lib/striver-*.ts`: the Striver sheet, store and review schedule. `src/lib/email.ts` and `src/lib/interview-questions.ts` build the daily email.
-- `src/lib/debug-agent.ts`: the assistant's prompt and hint ladder. `src/lib/agent-reply.ts` strips fixes from replies.
-- `decisions.md`: why things are the way they are, with a changelog. Update it when a decision changes.
-
-## Built with
-
-Next.js 16 (App Router, Cache Components) and React, Auth.js, MongoDB, CodeMirror 6, Pyodide for in-browser Python, and Vitest. Notes, progress and review state are stored in `localStorage` first and synced per user.
+Found a bug or have an idea for a case? Open an issue.
