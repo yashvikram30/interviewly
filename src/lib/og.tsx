@@ -25,15 +25,11 @@ export function ogImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              background: ORANGE,
-              display: "flex",
-            }}
-          />
+          <svg width="52" height="52" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="16" fill={ORANGE} />
+            <path d="M26 18 14 32l12 14" fill="none" stroke={INK} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="36" y="18" width="7.5" height="28" rx="3.75" fill={PAPER} />
+          </svg>
           <div style={{ fontSize: 40, fontWeight: 700, display: "flex" }}>Interviewly</div>
         </div>
 

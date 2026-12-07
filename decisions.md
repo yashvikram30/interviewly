@@ -506,6 +506,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 - **2026-12-08:** Removed the "four rounds" card section and the "How a debugging round goes" steps from the home page because they read as generated filler. The hero button that scrolled to them now links to the course.
 - **2026-12-08:** Home header nav relabelled and reordered to match the hero: DSA sheet, Machine coding, Debugging, CS course. Chosen with the ui-ux-pro-max skill (nextlevelbuilder/ui-ux-pro-max-skill, installed in `.claude/skills`, git-ignored).
 - **2026-12-08:** Home footer column "Interviewly" renamed "Account". Muted text colours checked and left alone: 5.6:1 (light) and 7.7:1 (dark) on the page background, above the 4.5:1 minimum.
+- **2026-12-08:** The share card now draws the new bracket-and-cursor logo instead of a plain orange square. The "Pick up where you left off" strip already hides for new visitors, so it needed no change.
 - **2026-12-07:** New logo: a code bracket and text cursor on an orange tile (`src/components/logo-mark.tsx`, `src/app/icon.svg`), replacing the Rebase-era book icon in the header, sign-in page, favicon and PWA icon.
 - **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.
