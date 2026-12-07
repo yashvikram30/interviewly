@@ -34,7 +34,7 @@ A 16-week course in Python, 64 short days. Each day has a lesson, a small build,
 
 ### Striver 180: never forget a pattern you solved
 
-Mark each problem of Striver's 180-problem DSA sheet green, yellow or red. Yellow and red problems come back on a spaced schedule, and a daily email tells you what is due. A daily drill asks you to recall the idea, name the pattern and pick the complexity. Every problem has a [public page](https://interviewly.app/striver-sheet) with the idea, the brute force, the complexity and the common mistake.
+Mark each problem of Striver's 180-problem DSA sheet green, yellow or red. Yellow and red problems come back on a spaced schedule, and a daily email tells you what is due. A daily drill asks you to recall the idea, name the pattern and pick the complexity.
 
 ### Machine coding: build it in 90 minutes
 

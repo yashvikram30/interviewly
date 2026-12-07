@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 /** Each link also owns the public pages that belong to it, so the right one stays lit on those pages. */
 const LINKS = [
-  { href: "/dsa", label: "DSA", owns: ["/dsa", "/striver-sheet"] },
+  { href: "/dsa", label: "DSA", owns: ["/dsa"] },
   { href: "/machine-coding", label: "Machine coding", owns: ["/machine-coding-course"] },
   { href: "/debug", label: "Debugging", owns: ["/guides/ai-enabled-coding-interview"] },
   { href: "/plan", label: "CS course", owns: [] },

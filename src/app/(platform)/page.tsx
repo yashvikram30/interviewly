@@ -326,7 +326,6 @@ export default async function PlatformHome() {
           <nav aria-label="Practice">
             <h2>Practice</h2>
             <Link href="/striver">Striver 180 sheet</Link>
-            <Link href="/striver-sheet">All 180 problems</Link>
             <Link href="/machine-coding">Machine coding</Link>
             <Link href="/machine-coding-course">Machine coding syllabus</Link>
           </nav>

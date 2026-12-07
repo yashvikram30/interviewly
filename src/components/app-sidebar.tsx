@@ -11,30 +11,39 @@ type SideLink = { href: string; label: string; also?: string[] };
 // Paths that belong to Course: the syllabus and everything inside it.
 const COURSE_PATHS = ["/week", "/day", "/month", "/foundations", "/python"];
 
+// Grouped by round, in the same order and with the same names as the top bar (see site-nav.tsx).
 const SECTIONS: { name: string; links: SideLink[] }[] = [
   {
-    name: "Learn",
+    name: "DSA",
+    links: [
+      { href: "/dsa", label: "Overview" },
+      { href: "/striver", label: "Striver sheet" },
+      { href: "/striver/drill", label: "Daily drill" },
+    ],
+  },
+  {
+    name: "Machine coding",
+    links: [
+      { href: "/machine-coding", label: "Problems" },
+      { href: "/machine-coding-course", label: "Syllabus" },
+    ],
+  },
+  {
+    name: "Debugging",
+    links: [
+      { href: "/debug", label: "Cases", also: ["/debug/", "/cases/"] },
+      { href: "/debug/random", label: "Random round" },
+      { href: "/guides/ai-enabled-coding-interview", label: "Interview guide" },
+    ],
+  },
+  {
+    name: "CS course",
     links: [
       { href: "/learn", label: "Today" },
-      { href: "/plan", label: "Course", also: COURSE_PATHS },
+      { href: "/plan", label: "Syllabus", also: COURSE_PATHS },
       { href: "/revise", label: "Revise" },
       { href: "/notes", label: "Notes" },
       { href: "/schedule", label: "Schedule", also: ["/start"] },
-    ],
-  },
-  {
-    name: "Debug",
-    links: [
-      { href: "/debug", label: "Cases", also: ["/debug/"] },
-      { href: "/debug/random", label: "Random round" },
-    ],
-  },
-  {
-    name: "Practice",
-    links: [
-      { href: "/striver", label: "Striver 180" },
-      { href: "/striver/drill", label: "Daily drill" },
-      { href: "/machine-coding", label: "Machine coding" },
     ],
   },
 ];
