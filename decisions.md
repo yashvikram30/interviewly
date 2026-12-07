@@ -488,11 +488,13 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
 - **[built] Guide page `/guides/ai-enabled-coding-interview`** (in `(platform)`): what the round is, what interviewers look
   for, a routine and links to example cases. Article and breadcrumb JSON-LD, in the sitemap and the home footer.
-- **[open] Custom domain.** The site is on `daybookcs.vercel.app`; set `NEXT_PUBLIC_SITE_URL` when a domain exists.
+- **[built] Domain: `interviewly.app`** is the default `SITE_URL` (override with `NEXT_PUBLIC_SITE_URL`). The old
+  `daybookcs.vercel.app` should redirect to it; set the new domain as primary in Vercel.
 - **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
 
 ## Changelog
 
+- **2026-12-07:** Bought `interviewly.app`; it is now the default site URL for canonicals, sitemap and robots.
 - **2026-12-07:** The app is renamed from Rebase to Interviewly (a git term made "Rebase" hard to rank for). `SITE_NAME` in
   `lib/site.ts` and `PLATFORM` in `lib/products.ts` hold the name. The random-case hash seed still says `rebase-random`
   on purpose, so existing random picks do not change. Still to do: buy the domain and set `NEXT_PUBLIC_SITE_URL`; the

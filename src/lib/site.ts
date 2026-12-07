@@ -2,7 +2,7 @@
 export const GITHUB_URL = "https://github.com/yashvikram30/daybook";
 
 /** Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL to the custom domain once there is one. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://daybookcs.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://interviewly.app").replace(/\/$/, "");
 
 export const SITE_NAME = "Interviewly";
 
