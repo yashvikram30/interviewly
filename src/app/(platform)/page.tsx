@@ -60,8 +60,8 @@ export default async function PlatformHome() {
             <Link className="btn primary big" href="/debug">
               Fix a broken program
             </Link>
-            <Link className="btn big" href="#loop">
-              See the four rounds
+            <Link className="btn big" href="/plan">
+              Start the course
             </Link>
           </div>
           <p className="plt-fine">Free. No account needed.</p>
@@ -93,47 +93,6 @@ export default async function PlatformHome() {
               <dd>and open source</dd>
             </div>
           </dl>
-        </div>
-      </section>
-
-      <section className="plt-how" id="loop">
-        <div className="plt-wrap">
-          <h2>The four rounds, and where to practise each.</h2>
-          <ol className="plt-steps plt-steps-4">
-            {[
-              ["DSA round", "Striver's 180 problems. Mark each one by how it went and the reviews are scheduled for you.", "/striver-sheet"],
-              ["Machine coding round", "Timed problems from Parking Lot to Elevator, each with a rewrite at day 7 and a retry at day 28.", "/machine-coding-course"],
-              ["AI-enabled round", `${cases} broken programs, each with a failing test and an assistant that waits for your hypothesis.`, "/debug"],
-              ["Fundamentals", "From the CPU to distributed systems and LLM apps, in four short days a week.", "/plan"],
-            ].map(([name, text, href], i) => (
-              <li key={name}>
-                <span className="plt-step-n">{i + 1}</span>
-                <b>
-                  <Link href={href}>{name}</Link>
-                </b>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="plt-how">
-        <div className="plt-wrap">
-          <h2>How a debugging round goes</h2>
-          <ol className="plt-steps">
-            {[
-              ["Reproduce", "Run the failing test and read what it says before you touch anything."],
-              ["Say what is wrong", "Write your hypothesis. The assistant stays silent on fixes until you do."],
-              ["Make the smallest fix", "Change as little as you can, then run the hidden suite to check you broke nothing."],
-            ].map(([name, text], i) => (
-              <li key={name}>
-                <span className="plt-step-n">{i + 1}</span>
-                <b>{name}</b>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
