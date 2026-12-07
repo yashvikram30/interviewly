@@ -5,9 +5,9 @@ import { buildNav, buildSearch } from "@/lib/nav-model";
 import "./revise.css";
 
 export const metadata: Metadata = {
-  title: { default: "Rebase Learn: learn how computers really work", template: "%s · Rebase Learn" },
+  title: { default: "Interviewly Learn: learn how computers really work", template: "%s · Interviewly Learn" },
   description:
-    "Rebase Learn is a 16-week study plan: architecture, operating systems, networking, databases, distributed systems, software engineering, machine learning, generative AI and RAG. Start on any day.",
+    "Interviewly Learn is a 16-week study plan: architecture, operating systems, networking, databases, distributed systems, software engineering, machine learning, generative AI and RAG. Start on any day.",
 };
 
 export default async function LearnLayout({ children }: LayoutProps<"/">) {

@@ -1,5 +1,5 @@
 /** The platform's name. The offerings below are separate products that share only sign-in, sync and theme. */
-export const PLATFORM = "Rebase";
+export const PLATFORM = "Interviewly";
 
 export type ProductId = "learn" | "debug";
 

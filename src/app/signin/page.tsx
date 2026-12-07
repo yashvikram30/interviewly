@@ -22,7 +22,7 @@ export default function SignInPage() {
                   <path d="M13 4.5v7l2-1.4 2 1.4v-7h-4Z" fill="#2b4ddb" />
                 </svg>
               </span>
-              Rebase
+              Interviewly
             </Link>
             <div className="auth-pitch">
               <h2>Keep your progress in Learn and Debug.</h2>

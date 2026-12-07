@@ -20,8 +20,8 @@ const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["40
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rebase: practice AI-enabled debugging interviews and learn how computers work",
-    template: "%s · Rebase",
+    default: "Interviewly: practice AI-enabled debugging interviews and learn how computers work",
+    template: "%s · Interviewly",
   },
   description:
     "Free practice for the AI-enabled coding interview: fix real broken Python, judge an AI's patches, and follow a 16-week course on how computers really work.",

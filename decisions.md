@@ -493,6 +493,10 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-07:** The app is renamed from Rebase to Interviewly (a git term made "Rebase" hard to rank for). `SITE_NAME` in
+  `lib/site.ts` and `PLATFORM` in `lib/products.ts` hold the name. The random-case hash seed still says `rebase-random`
+  on purpose, so existing random picks do not change. Still to do: buy the domain and set `NEXT_PUBLIC_SITE_URL`; the
+  social images (`opengraph-image.png`, `twitter-image.png`) may still show the old name.
 - **2026-12-07:** Added the AI-enabled coding interview guide at `/guides/ai-enabled-coding-interview`.
 - **2026-12-07:** Added crawlable case pages at `/cases/[id]` and listed them in the sitemap.
 - **2026-12-07:** Added section 15 (SEO): robots, sitemap, manifest, canonicals, JSON-LD, noindex on private pages.

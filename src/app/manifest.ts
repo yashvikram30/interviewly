@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rebase",
-    short_name: "Rebase",
+    name: "Interviewly",
+    short_name: "Interviewly",
     description: "Learn how computers really work, and practice the AI-enabled debugging round.",
     start_url: "/",
     display: "standalone",

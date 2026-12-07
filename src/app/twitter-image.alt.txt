@@ -1,1 +1,1 @@
-Rebase: free practice for the AI-enabled coding interview. Fix broken code and judge AI patches.
+Interviewly: free practice for the AI-enabled coding interview. Fix broken code and judge AI patches.

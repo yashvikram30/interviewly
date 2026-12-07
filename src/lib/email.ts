@@ -64,7 +64,7 @@ export async function sendRevisionEmail({
   const plural = count > 1 ? "s" : "";
   const subject = `${count} problem${plural} to revise today`;
 
-  // Rebase's palette: warm white page, brown ink, orange accent. Inline styles only, for email clients.
+  // Interviewly's palette: warm white page, brown ink, orange accent. Inline styles only, for email clients.
   const C = {
     page: "#fff3e3",
     card: "#ffffff",
@@ -145,7 +145,7 @@ export async function sendRevisionEmail({
             <tr>
               <td style="padding: 0 4px 16px; font-family: ${display}; font-size: 22px; font-weight: 700; color: ${C.ink};">
                 <span style="display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: ${C.orange}; color: #fff; font-size: 12px; vertical-align: middle;">R</span>
-                <span style="vertical-align: middle; margin-left: 6px;">Rebase</span>
+                <span style="vertical-align: middle; margin-left: 6px;">Interviewly</span>
               </td>
             </tr>
             <tr>
@@ -168,7 +168,7 @@ export async function sendRevisionEmail({
                   <tr>
                     <td style="padding: 4px 24px 24px;">
                       <div style="background: ${C.soft}; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.55; color: ${C.muted};">
-                        <b style="color: ${C.ink};">After each one,</b> tell Rebase how it went: <b style="color: ${C.green};">Mastered</b> clears it, <b style="color: #a97c06;">a hint</b> or <b style="color: ${C.red};">a struggle</b> sets the next review.
+                        <b style="color: ${C.ink};">After each one,</b> tell Interviewly how it went: <b style="color: ${C.green};">Mastered</b> clears it, <b style="color: #a97c06;">a hint</b> or <b style="color: ${C.red};">a struggle</b> sets the next review.
                       </div>
                       <div style="text-align: center; padding-top: 22px;">
                         <a href="${appUrl}/striver" style="display: inline-block; padding: 13px 26px; background: ${C.orange}; color: #1f1208; text-decoration: none; border-radius: 12px; border-bottom: 4px solid ${C.edge}; font-size: 15px; font-weight: 700;">Open my Striver sheet &rarr;</a>
@@ -180,7 +180,7 @@ export async function sendRevisionEmail({
             </tr>
             <tr>
               <td align="center" style="padding: 18px 12px 0; font-size: 12px; line-height: 1.6; color: ${C.muted};">
-                You get this because daily reminders are on for your Rebase account.<br>
+                You get this because daily reminders are on for your Interviewly account.<br>
                 Turn them off any time with the switch on the <a href="${appUrl}/striver" style="color: ${C.edge};">Striver page</a>.
               </td>
             </tr>
@@ -193,7 +193,7 @@ export async function sendRevisionEmail({
 
   try {
     const info = await transporter.sendMail({
-      from: `"Rebase" <${from}>`,
+      from: `"Interviewly" <${from}>`,
       to,
       subject,
       html,

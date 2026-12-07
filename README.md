@@ -1,6 +1,6 @@
-# Rebase
+# Interviewly
 
-Practice for AI-enabled engineering interviews, and a free 16-week course on how computers work, taught in Python. Rebase is one Next.js app with three products:
+Practice for AI-enabled engineering interviews, and a free 16-week course on how computers work, taught in Python. Interviewly is one Next.js app with three products:
 
 - **Learn.** A 64-day course: each day has a short lesson, curated links, a small build, an engineering step and a check, plus revision cards, linked notes and a schedule that adapts when you fall behind.
 - **Debug.** 42 broken programs with failing tests (16 easy, 21 medium, 5 hard). Seven of them break in three separate ways at once, so several tests fail for different reasons, as in a real round. Fix them in an in-browser editor that runs Python, or read an agent's session and decide whether you would approve its patch. An assistant gives hints (never the fix), and a mentor report reviews how you worked at the end.
@@ -10,7 +10,7 @@ Practice for AI-enabled engineering interviews, and a free 16-week course on how
 
 Progress, revision cards and notes live in your browser first, and sync to your account if you sign in.
 
-[![Rebase promo preview](docs/promo.gif)](video/renders/video.mp4)
+[![Interviewly promo preview](docs/promo.gif)](video/renders/video.mp4)
 
 _Click the preview to open the full 26-second promo ([video/renders/video.mp4](video/renders/video.mp4))._
 

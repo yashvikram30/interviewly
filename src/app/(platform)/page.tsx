@@ -72,7 +72,7 @@ export default async function PlatformHome() {
 
       <ContinueStrip days={days} cases={scenarios.map(({ id, title }) => ({ id, title }))} />
 
-      <section className="plt-proof" aria-label="Rebase in numbers">
+      <section className="plt-proof" aria-label="Interviewly in numbers">
         <div className="plt-wrap">
           <dl className="plt-proof-list">
             <div>
@@ -211,7 +211,7 @@ export default async function PlatformHome() {
           <div className="plt-copy">
             <h2>Never forget a DSA pattern you already solved.</h2>
             <p>
-              Work through Striver&apos;s 180-problem sheet and mark each one by how it went. Rebase schedules the
+              Work through Striver&apos;s 180-problem sheet and mark each one by how it went. Interviewly schedules the
               reviews for you and emails you each morning with what to redo.
             </p>
             <ul>
@@ -325,7 +325,7 @@ export default async function PlatformHome() {
       <footer className="plt-foot">
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
-            <b>Rebase</b>
+            <b>Interviewly</b>
             <span>Learn how computers work, then prove it on broken code.</span>
           </p>
           <nav aria-label="Learn">
@@ -348,7 +348,7 @@ export default async function PlatformHome() {
             <Link href="/machine-coding">Machine coding</Link>
           </nav>
           <nav aria-label="Account and project">
-            <h2>Rebase</h2>
+            <h2>Interviewly</h2>
             <Link href="/profile">Profile</Link>
             <Link href="/settings">Settings</Link>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
