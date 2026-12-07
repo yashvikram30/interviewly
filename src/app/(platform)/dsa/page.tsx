@@ -31,7 +31,7 @@ export default function DsaHub() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <article className="plt-wrap plt-prose">
         <h1>DSA</h1>
-        <p>
+        <p className="dsa-lede">
           The first round at most companies. Pick a sheet, mark each problem by how it went, and the reviews are
           scheduled for you.
         </p>
@@ -44,26 +44,26 @@ export default function DsaHub() {
               Grouped by topic. Each problem has the idea, the brute force, the complexity and the usual mistake.
               Reviews come back at 7, 14 and 28 days.
             </p>
-            <p>
+            <div className="dsa-actions">
               <Link className="btn primary" href="/striver">
                 Track the sheet
-              </Link>{" "}
+              </Link>
               <Link className="btn" href="/striver-sheet">
                 Read all {total} problems
               </Link>
-            </p>
+            </div>
           </li>
           <li className="is-soon">
-            <b>More sheets</b>
-            <p>Other well-known problem lists as separate tracks. Not built yet.</p>
+            <b>More sheets</b> <span className="dsa-soon">Not built yet</span>
+            <p>Other well-known problem lists, each as its own track.</p>
           </li>
         </ul>
 
         <h2>By company</h2>
         <ul className="dsa-offers">
           <li className="is-soon">
-            <b>Company-wise problems</b>
-            <p>Problems grouped by the company that asks them. Not built yet.</p>
+            <b>Company-wise problems</b> <span className="dsa-soon">Not built yet</span>
+            <p>Problems grouped by the company that asks them.</p>
           </li>
         </ul>
       </article>

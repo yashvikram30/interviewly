@@ -748,3 +748,25 @@
   border-style: dashed;
   background: transparent;
 }
+.dsa-lede {
+  margin: 12px 0 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+.dsa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.dsa-soon {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: 2px;
+}
