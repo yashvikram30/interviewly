@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...allScenarios().map((s) => at(`/cases/${s.id}`, 0.7)),
     at("/guides/ai-enabled-coding-interview", 0.9),
     at("/machine-coding-course", 0.8),
+    at("/dsa", 0.8),
     at("/striver-sheet", 0.9),
     ...STRIVER_PROBLEMS.map((p) => at(`/striver-sheet/${publicSlug(p)}`, 0.6)),
     at("/foundations", 0.7),

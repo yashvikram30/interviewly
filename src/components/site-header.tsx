@@ -9,7 +9,7 @@ export function SiteHeader() {
     <header className="site-top">
       <Brand href="/" />
       <nav aria-label="Main">
-        <Link href="/striver">DSA</Link>
+        <Link href="/dsa">DSA</Link>
         <Link href="/machine-coding">Machine coding</Link>
         <Link href="/debug">Debugging</Link>
         <Link href="/plan">CS course</Link>

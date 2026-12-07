@@ -507,6 +507,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 - **2026-12-08:** Home header nav relabelled and reordered to match the hero: DSA, Machine coding, Debugging, CS course. Chosen with the ui-ux-pro-max skill (nextlevelbuilder/ui-ux-pro-max-skill, installed in `.claude/skills`, git-ignored).
 - **2026-12-08:** Home footer column "Interviewly" renamed "Account". Muted text colours checked and left alone: 5.6:1 (light) and 7.7:1 (dark) on the page background, above the 4.5:1 minimum.
 - **2026-12-08:** The share card now draws the new bracket-and-cursor logo instead of a plain orange square. The "Pick up where you left off" strip already hides for new visitors, so it needed no change.
+- **2026-12-08:** New public hub at `/dsa` (in the sitemap) that the header "DSA" link opens. It lists the Striver sheet as live and shows company-wise problems and more sheets as not built yet, because the repo has no company data. Note: `striver-180.json` holds 179 problems, while older copy says 180; the hub uses the real count and its metadata omits the number.
 - **2026-12-07:** New logo: a code bracket and text cursor on an orange tile (`src/components/logo-mark.tsx`, `src/app/icon.svg`), replacing the Rebase-era book icon in the header, sign-in page, favicon and PWA icon.
 - **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.

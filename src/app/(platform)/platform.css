@@ -721,3 +721,30 @@
   font-size: 20px;
   margin: 28px 0 6px;
 }
+
+/* DSA hub: one card per offering */
+.dsa-offers {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0 40px;
+  padding: 0;
+  list-style: none;
+}
+.dsa-offers li {
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.dsa-offers b {
+  font-size: 18px;
+}
+.dsa-offers p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dsa-offers .is-soon {
+  border-style: dashed;
+  background: transparent;
+}
