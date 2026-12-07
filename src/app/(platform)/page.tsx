@@ -50,7 +50,6 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <p className="plt-pill">Free and open source</p>
           <h1>Practise all four interview rounds.</h1>
           <p className="plt-sub">
             DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
