@@ -3,6 +3,8 @@ import { getCurriculum } from "@/lib/curriculum";
 import { allScenarios } from "@/lib/debug";
 import { PRERENDER_WEEKS } from "@/lib/day-steps";
 import { FOUNDATION_DAYS, foundationHref } from "@/data/foundations";
+import { publicSlug } from "@/lib/striver-public";
+import { STRIVER_PROBLEMS } from "@/lib/striver-problems";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -19,8 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     at("/plan", 0.9),
     ...allScenarios().map((s) => at(`/cases/${s.id}`, 0.7)),
     at("/guides/ai-enabled-coding-interview", 0.9),
-    at("/striver", 0.8),
-    at("/machine-coding", 0.8),
+    at("/striver-sheet", 0.9),
+    ...STRIVER_PROBLEMS.map((p) => at(`/striver-sheet/${publicSlug(p)}`, 0.6)),
     at("/foundations", 0.7),
     at("/python", 0.7),
     at("/notes", 0.5),
