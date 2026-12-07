@@ -50,17 +50,18 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <p className="plt-pill">Interview prep, end to end</p>
-          <h1>Prepare for the whole interview loop.</h1>
+          <p className="plt-pill">Free and open source</p>
+          <h1>Practise all four interview rounds.</h1>
           <p className="plt-sub">
-            DSA, machine coding, AI-enabled debugging and the computer science underneath, in one free place.
+            DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
+            course on how computers work.
           </p>
           <div className="plt-cta">
             <Link className="btn primary big" href="/debug">
-              Try a broken case
+              Fix a broken program
             </Link>
             <Link className="btn big" href="#loop">
-              See the whole loop
+              See the four rounds
             </Link>
           </div>
           <p className="plt-fine">Free. No account needed.</p>
@@ -97,13 +98,13 @@ export default async function PlatformHome() {
 
       <section className="plt-how" id="loop">
         <div className="plt-wrap">
-          <h2>Every round you will face, in one place.</h2>
+          <h2>The four rounds, and where to practise each.</h2>
           <ol className="plt-steps plt-steps-4">
             {[
-              ["DSA round", "Striver's 180 problems with reviews scheduled so a solved pattern stays solved.", "/striver-sheet"],
-              ["Machine coding round", "OOP, SOLID and 31 timed problems, from Parking Lot to Elevator.", "/machine-coding-course"],
-              ["AI-enabled round", "Fix broken code with an assistant, then judge an agent's patch.", "/debug"],
-              ["Fundamentals", "A 16-week course from the machine up to distributed systems and AI.", "/plan"],
+              ["DSA round", "Striver's 180 problems. Mark each one by how it went and the reviews are scheduled for you.", "/striver-sheet"],
+              ["Machine coding round", "Timed problems from Parking Lot to Elevator, each with a rewrite at day 7 and a retry at day 28.", "/machine-coding-course"],
+              ["AI-enabled round", `${cases} broken programs, each with a failing test and an assistant that waits for your hypothesis.`, "/debug"],
+              ["Fundamentals", "From the CPU to distributed systems and LLM apps, in four short days a week.", "/plan"],
             ].map(([name, text, href], i) => (
               <li key={name}>
                 <span className="plt-step-n">{i + 1}</span>
@@ -348,7 +349,7 @@ export default async function PlatformHome() {
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
             <b>Interviewly</b>
-            <span>Prepare for the whole interview loop: DSA, machine coding, debugging and fundamentals.</span>
+            <span>Practise DSA, machine coding, AI-enabled debugging and CS fundamentals.</span>
           </p>
           <nav aria-label="Learn">
             <h2>Learn</h2>

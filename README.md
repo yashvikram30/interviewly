@@ -1,6 +1,6 @@
 # Interviewly
 
-**Prepare for the whole interview loop.** DSA, machine coding, AI-enabled debugging and the computer science underneath, in one place. Free, open source, and nothing to install.
+**Practise all four interview rounds.** DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a 16-week course on how computers work. Free and open source.
 
 **[interviewly.app](https://interviewly.app)** · [Try a broken case](https://interviewly.app/debug) · [See the course](https://interviewly.app/plan)
 
