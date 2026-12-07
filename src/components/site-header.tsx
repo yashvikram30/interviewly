@@ -9,10 +9,10 @@ export function SiteHeader() {
     <header className="site-top">
       <Brand href="/" />
       <nav aria-label="Main">
-        <Link href="/plan">Course</Link>
-        <Link href="/debug">Debug cases</Link>
-        <Link href="/striver">Striver 180</Link>
+        <Link href="/striver">DSA sheet</Link>
         <Link href="/machine-coding">Machine coding</Link>
+        <Link href="/debug">Debugging</Link>
+        <Link href="/plan">CS course</Link>
       </nav>
       <span className="grow" />
       <ThemeToggle />
