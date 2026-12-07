@@ -50,7 +50,6 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <p className="plt-pill">Free and open source</p>
           <h1>Practise all four interview rounds.</h1>
           <p className="plt-sub">
             DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
@@ -331,8 +330,8 @@ export default async function PlatformHome() {
             <Link href="/machine-coding">Machine coding</Link>
             <Link href="/machine-coding-course">Machine coding syllabus</Link>
           </nav>
-          <nav aria-label="Account and project">
-            <h2>Interviewly</h2>
+          <nav aria-label="Account">
+            <h2>Account</h2>
             <Link href="/profile">Profile</Link>
             <Link href="/settings">Settings</Link>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
