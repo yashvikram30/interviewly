@@ -674,67 +674,6 @@
   }
 }
 
-/* How a round goes: three numbered steps between the proof strip and the first feature */
-.plt-how {
-  padding: 72px 0 24px;
-}
-.plt-how h2 {
-  max-width: 1040px;
-  margin: 0 auto;
-}
-.plt-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1040px;
-  margin: 36px auto 0;
-  padding: 0;
-  list-style: none;
-}
-.plt-steps-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.plt-steps b a {
-  color: inherit;
-}
-.plt-steps li {
-  padding: 22px;
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  background: var(--panel);
-}
-.plt-steps b {
-  display: block;
-  margin-top: 14px;
-  font-size: 18px;
-}
-.plt-steps p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  line-height: 1.55;
-}
-.plt-step-n {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--hot);
-  color: var(--on-hot);
-  font: 800 15px var(--display);
-}
-@media (max-width: 1000px) {
-  .plt-steps-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 760px) {
-  .plt-steps,
-  .plt-steps-4 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Striver sheet teaser */
 .plt-sheet-dot {
   width: 12px;
