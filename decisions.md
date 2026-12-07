@@ -474,8 +474,21 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ---
 
+## 15. SEO
+
+- **[built] Crawl surface is declared in code.** `src/app/robots.ts` blocks the API, account, sign-in, schedule, start,
+  Today and per-user debug report/review pages. `src/app/sitemap.ts` lists the public pages (home, Debug, course,
+  Striver, machine coding, Python, week pages, prerendered day pages, foundations days). `manifest.ts` adds the web
+  manifest. Private pages also carry `robots: { index: false }`.
+- **[built] Canonical URLs and structured data.** The root layout sets `alternates.canonical: "./"` and a keyword
+  title and description. The home page emits Organization, WebSite and Course JSON-LD (`jsonLd()` in `lib/site.ts`
+  escapes `<`). `SITE_URL` in `lib/site.ts` reads `NEXT_PUBLIC_SITE_URL`.
+- **[open] Custom domain.** The site is on `daybookcs.vercel.app`; set `NEXT_PUBLIC_SITE_URL` when a domain exists.
+- **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
+
 ## Changelog
 
+- **2026-12-07:** Added section 15 (SEO): robots, sitemap, manifest, canonicals, JSON-LD, noindex on private pages.
 - **2026-11-25:** Striver: finishing a problem's last review schedules another 35 days later.
 
 - **2026-11-19:** Striver: the schedule dialog lists a problem's reviews and adds or removes them one at a time, for

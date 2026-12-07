@@ -3,7 +3,7 @@ import { ScheduleTable } from "@/components/schedule-table";
 import { getCurriculum } from "@/lib/curriculum";
 import { planDays } from "@/lib/plan-days";
 
-export const metadata: Metadata = { title: "Schedule" };
+export const metadata: Metadata = { title: "Schedule", robots: { index: false } };
 
 export default async function SchedulePage() {
   const days = planDays(await getCurriculum());

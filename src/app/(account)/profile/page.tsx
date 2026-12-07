@@ -4,7 +4,7 @@ import { getCurriculum } from "@/lib/curriculum";
 import { planDays } from "@/lib/plan-days";
 import "../account.css";
 
-export const metadata: Metadata = { title: "Profile" };
+export const metadata: Metadata = { title: "Profile", robots: { index: false } };
 
 export default async function ProfilePage() {
   const totalDays = planDays(await getCurriculum()).length;

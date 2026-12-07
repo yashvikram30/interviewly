@@ -9,7 +9,7 @@ export function generateStaticParams() {
 }
 
 // Neither the tab title nor the page says what the case is about. That is revealed once you finish.
-export const metadata: Metadata = { title: "Random case" };
+export const metadata: Metadata = { title: "Random case", robots: { index: false } };
 
 export default async function RandomCasePage({ params }: PageProps<"/debug/random/[slug]">) {
   const { slug } = await params;

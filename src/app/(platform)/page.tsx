@@ -6,7 +6,7 @@ import { getCurriculum } from "@/lib/curriculum";
 import { allScenarios } from "@/lib/debug";
 import { DSA_ENABLED } from "@/lib/day-steps";
 import { planDays } from "@/lib/plan-days";
-import { GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL, SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 import type { CSSProperties } from "react";
 import "./platform.css";
 
@@ -23,8 +23,31 @@ export default async function PlatformHome() {
     .map((p) => ({ p, weeks: c.weeks.filter((w) => w.phase === p.slug) }))
     .filter((l) => l.weeks.length > 0);
 
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, sameAs: [GITHUB_URL] },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#site`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { "@id": `${SITE_URL}/#org` },
+      },
+      {
+        "@type": "Course",
+        name: "How computers really work: a 16-week plan",
+        description: "Architecture, operating systems, networking, databases, distributed systems and generative AI, in Python.",
+        provider: { "@id": `${SITE_URL}/#org` },
+        isAccessibleForFree: true,
+        url: `${SITE_URL}/plan`,
+      },
+    ],
+  };
+
   return (
     <div className="plt">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
           <p className="plt-pill">Practice for AI-enabled interviews</p>

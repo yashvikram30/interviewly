@@ -3,7 +3,7 @@ import { StartForm } from "@/components/start-form";
 import { getCurriculum } from "@/lib/curriculum";
 import { allDays } from "@/lib/curriculum-types";
 
-export const metadata: Metadata = { title: "Start your plan" };
+export const metadata: Metadata = { title: "Start your plan", robots: { index: false } };
 
 export default async function StartPage() {
   const total = allDays(await getCurriculum()).length;

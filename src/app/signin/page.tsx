@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AuthGate, AuthSkeleton } from "@/components/auth-gate";
 import { SignInButtons } from "@/components/signin-buttons";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 
 export default function SignInPage() {
   return (
