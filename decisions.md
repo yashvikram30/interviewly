@@ -486,11 +486,14 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 - **[built] Public case pages at `/cases/[id]`** (in the `(debug)` group): symptom, failing test, level, domain, related
   cases and a "Try this case" link to the workbench, with LearningResource and breadcrumb JSON-LD. They never show the
   root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
+- **[built] Guide page `/guides/ai-enabled-coding-interview`** (in `(platform)`): what the round is, what interviewers look
+  for, a routine and links to example cases. Article and breadcrumb JSON-LD, in the sitemap and the home footer.
 - **[open] Custom domain.** The site is on `daybookcs.vercel.app`; set `NEXT_PUBLIC_SITE_URL` when a domain exists.
 - **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
 
 ## Changelog
 
+- **2026-12-07:** Added the AI-enabled coding interview guide at `/guides/ai-enabled-coding-interview`.
 - **2026-12-07:** Added crawlable case pages at `/cases/[id]` and listed them in the sitemap.
 - **2026-12-07:** Added section 15 (SEO): robots, sitemap, manifest, canonicals, JSON-LD, noindex on private pages.
 - **2026-11-25:** Striver: finishing a problem's last review schedules another 35 days later.

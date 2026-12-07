@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     at("/debug", 0.9),
     at("/plan", 0.9),
     ...allScenarios().map((s) => at(`/cases/${s.id}`, 0.7)),
+    at("/guides/ai-enabled-coding-interview", 0.9),
     at("/striver", 0.8),
     at("/machine-coding", 0.8),
     at("/foundations", 0.7),

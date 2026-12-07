@@ -340,6 +340,7 @@ export default async function PlatformHome() {
             <h2>Debug</h2>
             <Link href="/debug">All cases</Link>
             <Link href="/debug/random">Random round</Link>
+            <Link href="/guides/ai-enabled-coding-interview">AI-enabled interview guide</Link>
           </nav>
           <nav aria-label="Practice">
             <h2>Practice</h2>
