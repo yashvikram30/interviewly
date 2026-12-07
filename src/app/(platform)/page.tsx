@@ -330,8 +330,8 @@ export default async function PlatformHome() {
             <Link href="/machine-coding">Machine coding</Link>
             <Link href="/machine-coding-course">Machine coding syllabus</Link>
           </nav>
-          <nav aria-label="Account and project">
-            <h2>Interviewly</h2>
+          <nav aria-label="Account">
+            <h2>Account</h2>
             <Link href="/profile">Profile</Link>
             <Link href="/settings">Settings</Link>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
