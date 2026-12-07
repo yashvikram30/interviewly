@@ -4,7 +4,7 @@ import { TodayView } from "@/components/today-view";
 import { getCurriculum } from "@/lib/curriculum";
 import { planDays } from "@/lib/plan-days";
 
-export const metadata: Metadata = { title: "Today" };
+export const metadata: Metadata = { title: "Today", robots: { index: false } };
 
 /**
  * Learn's home inside the app. With a plan it is the Today dashboard; without one it says how to begin.

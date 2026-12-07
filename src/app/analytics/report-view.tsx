@@ -66,7 +66,7 @@ export function Header({ current }: { current: RangeKey }) {
   return (
     <>
       <Link className="an-back" href="/">
-        ← Back to Rebase
+        ← Back to Interviewly
       </Link>
       <h1>Analytics</h1>
       <p className="lead">

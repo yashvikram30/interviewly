@@ -474,8 +474,36 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ---
 
+## 15. SEO
+
+- **[built] Crawl surface is declared in code.** `src/app/robots.ts` blocks the API, account, sign-in, schedule, start,
+  Today and per-user debug report/review pages. `src/app/sitemap.ts` lists the public pages (home, Debug, course,
+  Striver, machine coding, Python, week pages, prerendered day pages, foundations days). `manifest.ts` adds the web
+  manifest. Private pages also carry `robots: { index: false }`.
+- **[built] Canonical URLs and structured data.** The root layout sets `alternates.canonical: "./"` and a keyword
+  title and description. The home page emits Organization, WebSite and Course JSON-LD (`jsonLd()` in `lib/site.ts`
+  escapes `<`). `SITE_URL` in `lib/site.ts` reads `NEXT_PUBLIC_SITE_URL`.
+- **[built] Public case pages at `/cases/[id]`** (in the `(debug)` group): symptom, failing test, level, domain, related
+  cases and a "Try this case" link to the workbench, with LearningResource and breadcrumb JSON-LD. They never show the
+  root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
+- **[built] Guide page `/guides/ai-enabled-coding-interview`** (in `(platform)`): what the round is, what interviewers look
+  for, a routine and links to example cases. Article and breadcrumb JSON-LD, in the sitemap and the home footer.
+- **[built] Domain: `interviewly.app`** is the default `SITE_URL` (override with `NEXT_PUBLIC_SITE_URL`). The old
+  `daybookcs.vercel.app` should redirect to it; set the new domain as primary in Vercel.
+- **[open] Workbench pages (`/debug/[id]`) are left out of the sitemap** until they have indexable text.
+
 ## Changelog
 
+- **2026-12-07:** Renamed the remaining Rebase/Daybook strings (package name, product title, repo URL). Storage keys
+  (`csplan.*`) and the `daybook` database name are unchanged on purpose: renaming them would orphan saved progress.
+- **2026-12-07:** Bought `interviewly.app`; it is now the default site URL for canonicals, sitemap and robots.
+- **2026-12-07:** The app is renamed from Rebase to Interviewly (a git term made "Rebase" hard to rank for). `SITE_NAME` in
+  `lib/site.ts` and `PLATFORM` in `lib/products.ts` hold the name. The random-case hash seed still says `rebase-random`
+  on purpose, so existing random picks do not change. Still to do: buy the domain and set `NEXT_PUBLIC_SITE_URL`; the
+  social images (`opengraph-image.png`, `twitter-image.png`) may still show the old name.
+- **2026-12-07:** Added the AI-enabled coding interview guide at `/guides/ai-enabled-coding-interview`.
+- **2026-12-07:** Added crawlable case pages at `/cases/[id]` and listed them in the sitemap.
+- **2026-12-07:** Added section 15 (SEO): robots, sitemap, manifest, canonicals, JSON-LD, noindex on private pages.
 - **2026-11-25:** Striver: finishing a problem's last review schedules another 35 days later.
 
 - **2026-11-19:** Striver: the schedule dialog lists a problem's reviews and adds or removes them one at a time, for

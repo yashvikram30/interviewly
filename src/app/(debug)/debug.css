@@ -1,4 +1,4 @@
-/* Rebase Debug uses the platform tokens (globals.css). These few are derived from them: diff fills, and the
+/* Interviewly Debug uses the platform tokens (globals.css). These few are derived from them: diff fills, and the
    amber mark that identifies Debug. Red and green mean fail and pass, nothing else. */
 .shell[data-product="debug"],
 .wb {

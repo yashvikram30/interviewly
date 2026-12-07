@@ -6,7 +6,7 @@ import { getCurriculum } from "@/lib/curriculum";
 import { allScenarios } from "@/lib/debug";
 import { DSA_ENABLED } from "@/lib/day-steps";
 import { planDays } from "@/lib/plan-days";
-import { GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL, SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 import type { CSSProperties } from "react";
 import "./platform.css";
 
@@ -23,8 +23,31 @@ export default async function PlatformHome() {
     .map((p) => ({ p, weeks: c.weeks.filter((w) => w.phase === p.slug) }))
     .filter((l) => l.weeks.length > 0);
 
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, sameAs: [GITHUB_URL] },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#site`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { "@id": `${SITE_URL}/#org` },
+      },
+      {
+        "@type": "Course",
+        name: "How computers really work: a 16-week plan",
+        description: "Architecture, operating systems, networking, databases, distributed systems and generative AI, in Python.",
+        provider: { "@id": `${SITE_URL}/#org` },
+        isAccessibleForFree: true,
+        url: `${SITE_URL}/plan`,
+      },
+    ],
+  };
+
   return (
     <div className="plt">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
           <p className="plt-pill">Practice for AI-enabled interviews</p>
@@ -49,7 +72,7 @@ export default async function PlatformHome() {
 
       <ContinueStrip days={days} cases={scenarios.map(({ id, title }) => ({ id, title }))} />
 
-      <section className="plt-proof" aria-label="Rebase in numbers">
+      <section className="plt-proof" aria-label="Interviewly in numbers">
         <div className="plt-wrap">
           <dl className="plt-proof-list">
             <div>
@@ -188,7 +211,7 @@ export default async function PlatformHome() {
           <div className="plt-copy">
             <h2>Never forget a DSA pattern you already solved.</h2>
             <p>
-              Work through Striver&apos;s 180-problem sheet and mark each one by how it went. Rebase schedules the
+              Work through Striver&apos;s 180-problem sheet and mark each one by how it went. Interviewly schedules the
               reviews for you and emails you each morning with what to redo.
             </p>
             <ul>
@@ -302,7 +325,7 @@ export default async function PlatformHome() {
       <footer className="plt-foot">
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
-            <b>Rebase</b>
+            <b>Interviewly</b>
             <span>Learn how computers work, then prove it on broken code.</span>
           </p>
           <nav aria-label="Learn">
@@ -317,6 +340,7 @@ export default async function PlatformHome() {
             <h2>Debug</h2>
             <Link href="/debug">All cases</Link>
             <Link href="/debug/random">Random round</Link>
+            <Link href="/guides/ai-enabled-coding-interview">AI-enabled interview guide</Link>
           </nav>
           <nav aria-label="Practice">
             <h2>Practice</h2>
@@ -324,7 +348,7 @@ export default async function PlatformHome() {
             <Link href="/machine-coding">Machine coding</Link>
           </nav>
           <nav aria-label="Account and project">
-            <h2>Rebase</h2>
+            <h2>Interviewly</h2>
             <Link href="/profile">Profile</Link>
             <Link href="/settings">Settings</Link>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">

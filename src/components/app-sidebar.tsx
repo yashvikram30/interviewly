@@ -76,7 +76,7 @@ export function AppSidebar({
   );
 
   return (
-    <nav className={"nav sb" + (open ? " open" : "")} id="nav" aria-label="Rebase">
+    <nav className={"nav sb" + (open ? " open" : "")} id="nav" aria-label="Interviewly">
       <div className="sb-brand">
         <Brand href="/" />
       </div>

@@ -732,3 +732,36 @@
 }
 .plt-sheet-dot.is-yellow { background: #e2a70c; }
 .plt-sheet-dot.is-red { background: #e0483f; }
+
+/* Long-form guide pages. */
+.plt-prose {
+  max-width: 760px;
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+.plt-prose h1 {
+  max-width: none;
+  font-size: clamp(32px, 4.4vw, 52px);
+}
+.plt-prose h2 {
+  font-size: 26px;
+  margin-top: 44px;
+  margin-bottom: 10px;
+}
+.plt-prose p,
+.plt-prose li {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.plt-prose li {
+  margin-bottom: 8px;
+}
+.plt-prose a:not(.btn) {
+  text-decoration: underline;
+}
+.plt-prose .plt-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}

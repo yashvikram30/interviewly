@@ -1,5 +1,5 @@
 /** The platform's name. The offerings below are separate products that share only sign-in, sync and theme. */
-export const PLATFORM = "Rebase";
+export const PLATFORM = "Interviewly";
 
 export type ProductId = "learn" | "debug";
 
@@ -24,7 +24,7 @@ export const PRODUCTS: readonly Product[] = [
     name: "Learn",
     href: "/learn",
     tagline: "A 16-week CS course in Python",
-    title: "Learn: the daybook",
+    title: "Learn: how computers really work",
     blurb:
       "A free, sixteen-week course. Each day is four short pages: learn, build, engineering and a check. Start at the machine, end with an AI system you built yourself.",
     action: "Open Learn",

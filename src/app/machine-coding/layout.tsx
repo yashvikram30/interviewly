@@ -3,7 +3,7 @@ import { BareShell } from "@/components/bare-shell";
 import "./machine-coding.css";
 
 export const metadata: Metadata = {
-  title: "Machine Coding · Rebase",
+  title: "Machine Coding · Interviewly",
   description:
     "A level-by-level machine coding course: OOP, SOLID, design patterns, concurrency and 31 timed problems, with progress you can see.",
 };

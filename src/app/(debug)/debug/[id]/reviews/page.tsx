@@ -9,7 +9,7 @@ export function generateStaticParams() {
   return allScenarios().map((s) => ({ id: s.id }));
 }
 
-export const metadata: Metadata = { title: "Your reviews" };
+export const metadata: Metadata = { title: "Your reviews", robots: { index: false } };
 
 export default async function ReviewsPage({ params }: PageProps<"/debug/[id]/reviews">) {
   const { id } = await params;

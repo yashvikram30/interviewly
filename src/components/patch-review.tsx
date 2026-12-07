@@ -26,7 +26,7 @@ export function PatchReview() {
           <i />
           <i />
         </span>
-        <span className="pw-path">rebase / debug / {CASE}</span>
+        <span className="pw-path">interviewly / debug / {CASE}</span>
       </div>
 
       <div className="pw-body">
