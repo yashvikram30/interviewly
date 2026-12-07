@@ -50,17 +50,17 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <p className="plt-pill">Practice for AI-enabled interviews</p>
-          <h1>Can you tell when the AI is wrong?</h1>
+          <p className="plt-pill">Interview prep, end to end</p>
+          <h1>Prepare for the whole interview loop.</h1>
           <p className="plt-sub">
-            Fix real broken code, judge an AI&apos;s patches, and learn how the machine works underneath.
+            DSA, machine coding, AI-enabled debugging and the computer science underneath, in one free place.
           </p>
           <div className="plt-cta">
             <Link className="btn primary big" href="/debug">
               Try a broken case
             </Link>
-            <Link className="btn big" href="/plan">
-              See the course
+            <Link className="btn big" href="#loop">
+              See the whole loop
             </Link>
           </div>
           <p className="plt-fine">Free. No account needed.</p>
@@ -92,6 +92,28 @@ export default async function PlatformHome() {
               <dd>and open source</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section className="plt-how" id="loop">
+        <div className="plt-wrap">
+          <h2>Every round you will face, in one place.</h2>
+          <ol className="plt-steps plt-steps-4">
+            {[
+              ["DSA round", "Striver's 180 problems with reviews scheduled so a solved pattern stays solved.", "/striver-sheet"],
+              ["Machine coding round", "OOP, SOLID and 31 timed problems, from Parking Lot to Elevator.", "/machine-coding-course"],
+              ["AI-enabled round", "Fix broken code with an assistant, then judge an agent's patch.", "/debug"],
+              ["Fundamentals", "A 16-week course from the machine up to distributed systems and AI.", "/plan"],
+            ].map(([name, text, href], i) => (
+              <li key={name}>
+                <span className="plt-step-n">{i + 1}</span>
+                <b>
+                  <Link href={href}>{name}</Link>
+                </b>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -326,7 +348,7 @@ export default async function PlatformHome() {
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
             <b>Interviewly</b>
-            <span>Learn how computers work, then prove it on broken code.</span>
+            <span>Prepare for the whole interview loop: DSA, machine coding, debugging and fundamentals.</span>
           </p>
           <nav aria-label="Learn">
             <h2>Learn</h2>

@@ -502,6 +502,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-08:** Repositioned the site as end-to-end interview prep (DSA, machine coding, AI-enabled debugging, CS fundamentals). New hero, a four-round "whole loop" section, and updated default title, description, manifest, share card and README. Round pages and their own metadata are unchanged.
 - **2026-12-07:** New logo: a code bracket and text cursor on an orange tile (`src/components/logo-mark.tsx`, `src/app/icon.svg`), replacing the Rebase-era book icon in the header, sign-in page, favicon and PWA icon.
 - **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.

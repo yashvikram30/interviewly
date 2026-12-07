@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Interviewly",
     short_name: "Interviewly",
-    description: "Learn how computers really work, and practice the AI-enabled debugging round.",
+    description: "End-to-end interview prep: DSA, machine coding, AI-enabled debugging and computer science fundamentals.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
