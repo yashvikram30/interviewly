@@ -50,17 +50,18 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <p className="plt-pill">Practice for AI-enabled interviews</p>
-          <h1>Can you tell when the AI is wrong?</h1>
+          <p className="plt-pill">Free and open source</p>
+          <h1>Practise all four interview rounds.</h1>
           <p className="plt-sub">
-            Fix real broken code, judge an AI&apos;s patches, and learn how the machine works underneath.
+            DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
+            course on how computers work.
           </p>
           <div className="plt-cta">
             <Link className="btn primary big" href="/debug">
-              Try a broken case
+              Fix a broken program
             </Link>
-            <Link className="btn big" href="/plan">
-              See the course
+            <Link className="btn big" href="#loop">
+              See the four rounds
             </Link>
           </div>
           <p className="plt-fine">Free. No account needed.</p>
@@ -92,6 +93,28 @@ export default async function PlatformHome() {
               <dd>and open source</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section className="plt-how" id="loop">
+        <div className="plt-wrap">
+          <h2>The four rounds, and where to practise each.</h2>
+          <ol className="plt-steps plt-steps-4">
+            {[
+              ["DSA round", "Striver's 180 problems. Mark each one by how it went and the reviews are scheduled for you.", "/striver-sheet"],
+              ["Machine coding round", "Timed problems from Parking Lot to Elevator, each with a rewrite at day 7 and a retry at day 28.", "/machine-coding-course"],
+              ["AI-enabled round", `${cases} broken programs, each with a failing test and an assistant that waits for your hypothesis.`, "/debug"],
+              ["Fundamentals", "From the CPU to distributed systems and LLM apps, in four short days a week.", "/plan"],
+            ].map(([name, text, href], i) => (
+              <li key={name}>
+                <span className="plt-step-n">{i + 1}</span>
+                <b>
+                  <Link href={href}>{name}</Link>
+                </b>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -326,7 +349,7 @@ export default async function PlatformHome() {
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
             <b>Interviewly</b>
-            <span>Learn how computers work, then prove it on broken code.</span>
+            <span>Practise DSA, machine coding, AI-enabled debugging and CS fundamentals.</span>
           </p>
           <nav aria-label="Learn">
             <h2>Learn</h2>

@@ -14,12 +14,11 @@ h2 {
   letter-spacing: -0.01em;
 }
 .logo {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--plum);
-  font-size: 10px;
-  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
 }
 .search-btn {
   background: var(--panel);
@@ -631,9 +630,8 @@ kbd {
     min-width: 0;
   }
   .brand .logo {
-    width: 22px;
-    height: 22px;
-    font-size: 8px;
+    width: 24px;
+    height: 24px;
   }
   .search-btn {
     margin-left: auto;
@@ -1980,9 +1978,6 @@ main.auth {
   font: 700 1.15rem/1 var(--display);
   color: inherit;
   text-decoration: none;
-}
-.auth-brand .logo {
-  background: rgb(255 255 255 / 0.14);
 }
 .auth-pitch h2 {
   margin: 0 0 1.25rem;

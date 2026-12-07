@@ -20,11 +20,11 @@ const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["40
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Interviewly: practice AI-enabled debugging interviews and learn how computers work",
+    default: "Interviewly: free practice for DSA, machine coding and AI-enabled interview rounds",
     template: "%s · Interviewly",
   },
   description:
-    "Free practice for the AI-enabled coding interview: fix real broken Python, judge an AI's patches, and follow a 16-week course on how computers really work.",
+    "Practise every software interview round for free: Striver's 180 DSA problems with scheduled reviews, a machine coding course, AI-enabled debugging cases, and a 16-week computer science course.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary_large_image" },

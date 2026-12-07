@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_ALT = "Interviewly: free practice for the AI-enabled coding interview. Fix broken code and judge AI patches.";
+export const OG_ALT = "Interviewly: free practice for all four interview rounds. DSA, machine coding, AI-enabled debugging and CS fundamentals.";
 
 const INK = "#2a1d12";
 const ORANGE = "#ff6a1f";
@@ -39,10 +39,10 @@ export function ogImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2, display: "flex" }}>
-            Can you tell when the AI is wrong?
+            Practise all four interview rounds.
           </div>
           <div style={{ fontSize: 34, marginTop: 28, color: "#6b5846", display: "flex" }}>
-            Practice AI-enabled coding interviews: fix broken code, judge patches, learn how computers work.
+            DSA, machine coding, AI-enabled debugging and CS fundamentals. Free and open source.
           </div>
         </div>
 

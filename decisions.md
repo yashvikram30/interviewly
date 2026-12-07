@@ -502,6 +502,8 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-08:** Repositioned the site as practice for all four interview rounds (DSA, machine coding, AI-enabled debugging, CS fundamentals), using the copywriting and product-marketing skills from coreyhaines31/marketingskills (installed in `.claude/skills`, git-ignored). Product context lives in `.agents/product-marketing.md`. New hero, a four-round section, and updated default title, description, manifest, share card and README. A bare "end to end" line was dropped because it fails the swap test. Round pages keep their own metadata.
+- **2026-12-07:** New logo: a code bracket and text cursor on an orange tile (`src/components/logo-mark.tsx`, `src/app/icon.svg`), replacing the Rebase-era book icon in the header, sign-in page, favicon and PWA icon.
 - **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.
 - **2026-12-07:** The social cards (`opengraph-image.tsx`, `twitter-image.tsx`) are now drawn in code from `lib/og.tsx`, replacing

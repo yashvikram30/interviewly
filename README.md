@@ -1,6 +1,6 @@
 # Interviewly
 
-**Crack the AI-enabled coding interview.** Fix real broken code, judge an AI's patches, and learn how computers actually work. Free, open source, and nothing to install.
+**Practise all four interview rounds.** DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a 16-week course on how computers work. Free and open source.
 
 **[interviewly.app](https://interviewly.app)** · [Try a broken case](https://interviewly.app/debug) · [See the course](https://interviewly.app/plan)
 
