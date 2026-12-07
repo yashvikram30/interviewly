@@ -2478,3 +2478,14 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.site-cta {
+  white-space: nowrap;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .site-top .site-cta {
+    display: none;
+  }
+}

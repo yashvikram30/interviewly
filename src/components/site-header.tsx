@@ -16,7 +16,7 @@ export function SiteHeader() {
       </nav>
       <span className="grow" />
       <ThemeToggle />
-      <AccountMenu />
+      <AccountMenu cta />
     </header>
   );
 }
