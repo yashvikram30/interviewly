@@ -2394,7 +2394,48 @@ main.auth {
     font-size: 14px;
   }
 }
-@media (max-width: 420px) {
+/* Phones: the logo and account stay on the first row; the four rounds move to a second row of their own that
+   scrolls sideways instead of wrapping, so every label stays on one line. */
+@media (max-width: 760px) {
+  .site-top {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+    padding: 0 12px;
+  }
+  .site-top > .brand,
+  .site-top > .grow {
+    height: 56px;
+  }
+  /* An older phone rule hides .grow; this header needs it to push the account to the right. */
+  .site-top > .grow {
+    display: block;
+    flex: 1;
+  }
+  .site-top > .brand {
+    display: flex;
+    align-items: center;
+  }
+  .site-top nav {
+    order: 10;
+    flex: 0 0 calc(100% + 24px);
+    gap: 2px;
+    margin: 0 -12px;
+    padding: 6px 4px;
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-top nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-top nav a {
+    flex: none;
+    white-space: nowrap;
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 340px) {
   .site-top .brand {
     font-size: 0;
     gap: 0;
@@ -2418,7 +2459,9 @@ main.auth {
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--line);
 }
+/* display: an older phone rule hides .grow, but the top bar needs it to keep the account and menu on the right. */
 .top .grow {
+  display: block;
   flex: 1;
 }
 .menu-btn {
@@ -2488,7 +2531,7 @@ main {
   padding: 6px 14px;
   font-size: 13px;
 }
-@media (max-width: 760px) {
+@media (max-width: 340px) {
   .site-top .site-cta {
     display: none;
   }
