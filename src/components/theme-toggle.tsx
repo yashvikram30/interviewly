@@ -21,7 +21,7 @@ export function toggleTheme() {
 
 export function ThemeToggle() {
   return (
-    <button className="icon-btn" type="button" aria-label="Toggle dark mode" onClick={toggleTheme}>
+    <button className="icon-btn theme-btn" type="button" aria-label="Toggle dark mode" onClick={toggleTheme}>
       {Icon.moon}
     </button>
   );
