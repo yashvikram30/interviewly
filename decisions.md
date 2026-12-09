@@ -488,11 +488,9 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   root cause, the fix or the concept tags. `/debug` links every case in server-rendered HTML so crawlers find them.
 - **[built] Guide page `/guides/ai-enabled-coding-interview`** (in `(platform)`): what the round is, what interviewers look
   for, a routine and links to example cases. Article and breadcrumb JSON-LD, in the sitemap and the home footer.
-- **[built] Public Striver pages** at `/striver-sheet` (index by topic) and `/striver-sheet/[slug]` (179 problems), from
-  `striver-180.json` plus the drill notes (idea, brute force, complexity, pitfall). URL slugs drop apostrophes
-  (`publicSlug` in `lib/striver-public.ts`). The tracker (`/striver`), the drill and `/machine-coding` redirect to
-  sign-in, so they are not in the sitemap. `robots.ts` must not disallow `/striver`: it is a prefix rule and would
-  also block `/striver-sheet`.
+- **[removed] Public Striver pages** (`/striver-sheet` and `/striver-sheet/[slug]`) were removed on 2026-12-08 at the
+  user's request. Both paths redirect permanently to `/dsa` (`next.config.ts`). The tracker (`/striver`), the drill
+  and `/machine-coding` redirect to sign-in, so they are not in the sitemap.
 - **[built] Public machine-coding syllabus** at `/machine-coding-course` (in `(platform)`): the five-step problem loop, the
   three levels with their phases, items and gates, all read from `data/machine-coding.ts`. It links to the gated
   `/machine-coding` tracker. Resource links are left off the page on purpose.
@@ -502,11 +500,15 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-09:** Home hero headline changed from "Practise all four interview rounds." to "Dominate coding interviews in the AI era." at the user's request (copywriting skill, point edit). The subhead, buttons and page metadata are unchanged.
+- **2026-12-08:** Navigation: the pages you open (DSA, the Striver sheet, Debug, the course, machine coding) keep the slim app bar (logo, account, menu), and the public pages keep the header with the four round links. A one-header-everywhere attempt was reverted because the slim bar was better inside the app. `/dsa` moved out of `(platform)` into `src/app/dsa` with `BareShell`, and was redesigned to match the Striver page (eyebrow, title, lead, then cards in a grid). The drawer now groups links by round, using the same names and order as the public header (DSA, Machine coding, Debugging, CS course), and adds the DSA overview, the machine coding syllabus and the interview guide. The public Striver pages were removed (see above), and so was the home footer link to them.
 - **2026-12-08:** Repositioned the site as practice for all four interview rounds (DSA, machine coding, AI-enabled debugging, CS fundamentals), using the copywriting and product-marketing skills from coreyhaines31/marketingskills (installed in `.claude/skills`, git-ignored). Product context lives in `.agents/product-marketing.md`. New hero, a four-round section, and updated default title, description, manifest, share card and README. A bare "end to end" line was dropped because it fails the swap test. Round pages keep their own metadata.
 - **2026-12-08:** Removed the "four rounds" card section and the "How a debugging round goes" steps from the home page because they read as generated filler. The hero button that scrolled to them now links to the course.
-- **2026-12-08:** Home header nav relabelled and reordered to match the hero: DSA sheet, Machine coding, Debugging, CS course. Chosen with the ui-ux-pro-max skill (nextlevelbuilder/ui-ux-pro-max-skill, installed in `.claude/skills`, git-ignored).
+- **2026-12-08:** Home header nav relabelled and reordered to match the hero: DSA, Machine coding, Debugging, CS course. Chosen with the ui-ux-pro-max skill (nextlevelbuilder/ui-ux-pro-max-skill, installed in `.claude/skills`, git-ignored).
 - **2026-12-08:** Home footer column "Interviewly" renamed "Account". Muted text colours checked and left alone: 5.6:1 (light) and 7.7:1 (dark) on the page background, above the 4.5:1 minimum.
 - **2026-12-08:** The share card now draws the new bracket-and-cursor logo instead of a plain orange square. The "Pick up where you left off" strip already hides for new visitors, so it needed no change.
+- **2026-12-08:** New public hub at `/dsa` (in the sitemap) that the header "DSA" link opens. It lists the Striver sheet as live and shows company-wise problems and more sheets as not built yet, because the repo has no company data. Note: `striver-180.json` holds 179 problems, while older copy says 180; the hub uses the real count and its metadata omits the number.
+- **2026-12-08:** The public header nav marks the current section with `aria-current` and an underline (`site-nav.tsx`); each link also owns its related public pages (DSA owns `/striver-sheet`, Machine coding owns `/machine-coding-course`, Debugging owns the AI-enabled guide). The DSA hub got spacing fixes and a "Not built yet" tag on unbuilt offerings.
 - **2026-12-07:** New logo: a code bracket and text cursor on an orange tile (`src/components/logo-mark.tsx`, `src/app/icon.svg`), replacing the Rebase-era book icon in the header, sign-in page, favicon and PWA icon.
 - **2026-12-07:** Added the public machine-coding syllabus page.
 - **2026-12-07:** Added public Striver sheet pages; removed the sign-in-gated `/striver` and `/machine-coding` from the sitemap.

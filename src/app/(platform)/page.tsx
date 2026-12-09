@@ -50,7 +50,7 @@ export default async function PlatformHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="plt-hero">
         <div className="plt-wrap">
-          <h1>Practise all four interview rounds.</h1>
+          <h1>Dominate coding interviews in the AI era.</h1>
           <p className="plt-sub">
             DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
             course on how computers work.
@@ -326,7 +326,6 @@ export default async function PlatformHome() {
           <nav aria-label="Practice">
             <h2>Practice</h2>
             <Link href="/striver">Striver 180 sheet</Link>
-            <Link href="/striver-sheet">All 180 problems</Link>
             <Link href="/machine-coding">Machine coding</Link>
             <Link href="/machine-coding-course">Machine coding syllabus</Link>
           </nav>

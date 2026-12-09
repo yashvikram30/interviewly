@@ -2305,6 +2305,10 @@ main.auth {
   background: var(--bg-hover);
   text-decoration: none;
 }
+.site-top nav a[aria-current="page"] {
+  background: var(--bg-hover);
+  box-shadow: inset 0 -2px 0 var(--hot);
+}
 .site-top .grow {
   flex: 1;
 }
