@@ -129,7 +129,7 @@ export default function AiEnabledInterviewGuide() {
         <p>
           Do one case a day for two weeks. Start with the level-one cases, write your hypothesis before you ask the
           assistant, and finish each by explaining the cause in two sentences. Then try a random round under a timer.
-          Nothing to install and no account needed.
+          There is nothing to install.
         </p>
         <p className="plt-cta">
           <Link className="btn primary big" href="/debug">

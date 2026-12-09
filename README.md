@@ -10,7 +10,6 @@
 
 More companies now let you use an AI assistant in the coding round. The question has changed from "can you write this?" to "can you tell when the code in front of you is wrong?" Interviewly trains exactly that, and builds the fundamentals underneath it.
 
-- **No account needed to start.** Open a case and begin. Sign in later if you want your progress saved across devices.
 - **Runs in your browser.** Python runs on your machine, so there is nothing to set up.
 - **Free.** No paywall on the practice or the course.
 
