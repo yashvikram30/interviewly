@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
 import { Icon } from "./icons";
@@ -84,6 +85,16 @@ export function AppSidebar({
     (b, l) => (score(l) >= 0 && (!b || score(l) > score(b)) ? l : b),
     null,
   );
+  const current = SECTIONS.find((s) => best && s.links.includes(best))?.name ?? null;
+
+  // One section open at a time: the one you are in, until you open another. Moving to a new page
+  // resets it to that page's section.
+  const [expanded, setExpanded] = useState(current);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setExpanded(current);
+  }
 
   return (
     <nav className={"nav sb" + (open ? " open" : "")} id="nav" aria-label="Interviewly">
@@ -97,24 +108,44 @@ export function AppSidebar({
           <kbd>/</kbd>
         </button>
       )}
-      {SECTIONS.map((s) => (
-        <div key={s.name} className="sb-group">
-          <h2>{s.name}</h2>
-          {s.links.map((l) => (
-            <div key={l.href}>
-              <Link
-                href={l.href}
-                className={"sb-link" + (best === l ? " on" : "")}
-                aria-current={best === l ? "page" : undefined}
-                onClick={onNavigate}
+      {SECTIONS.map((s) => {
+        const isOpen = expanded === s.name;
+        const id = "sb-" + s.name.toLowerCase().replace(/\W+/g, "-");
+        return (
+          <div key={s.name} className={"sb-group" + (isOpen ? " is-open" : "")}>
+            <h2>
+              <button
+                type="button"
+                className={"sb-section" + (current === s.name ? " is-current" : "")}
+                aria-expanded={isOpen}
+                aria-controls={id}
+                onClick={() => setExpanded(isOpen ? null : s.name)}
               >
-                {l.label}
-              </Link>
-              {l.href === "/plan" && outline && <div className="sb-outline">{outline}</div>}
+                <span>{s.name}</span>
+                <svg className="sb-chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            {/* Collapsed links stay in the HTML (hidden), so crawlers and the page source still see every page. */}
+            <div className="sb-sub" id={id} hidden={!isOpen}>
+              {s.links.map((l) => (
+                <div key={l.href}>
+                  <Link
+                    href={l.href}
+                    className={"sb-link" + (best === l ? " on" : "")}
+                    aria-current={best === l ? "page" : undefined}
+                    onClick={onNavigate}
+                  >
+                    {l.label}
+                  </Link>
+                  {l.href === "/plan" && outline && <div className="sb-outline">{outline}</div>}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      ))}
+          </div>
+        );
+      })}
       <div className="sb-foot">
         <AccountMenu />
         <span className="grow" />
