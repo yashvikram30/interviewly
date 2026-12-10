@@ -12,10 +12,17 @@ export function decide(opts: {
   synced: boolean;
   /** This store changed here and has not reached the server yet. */
   dirty: boolean;
+  /**
+   * The last page load replaced this device's data with the account's and reloaded. Local then started equal
+   * to the server, so any difference was made on this page (a review rescheduled on load, a click): upload it.
+   * Pulling again would reload again, and a store that rewrites itself on load would loop forever.
+   */
+  justPulled?: boolean;
 }): Action {
-  const { local, server, synced, dirty } = opts;
+  const { local, server, synced, dirty, justPulled = false } = opts;
   if (dirty) return "push";
   if (local === server) return "none";
+  if (justPulled) return "push";
   if (server === null) return "push";
   if (local === null || synced) return "pull";
   // First sign-in on a device that already has its own data, and the account has different data.
@@ -27,6 +34,21 @@ export type Status = "off" | "syncing" | "synced" | "error";
 const UID = "csplan.sync-uid";
 const DIRTY = "csplan.sync-dirty";
 const KEPT = "csplan.sync-kept";
+/** sessionStorage: set just before the reload that shows pulled data, read by the next page load. */
+const PULLED = "csplan.sync-pulled";
+const PULLED_WINDOW_MS = 60_000;
+
+function takeJustPulled(uid: string): boolean {
+  try {
+    const raw = sessionStorage.getItem(PULLED);
+    sessionStorage.removeItem(PULLED);
+    if (!raw) return false;
+    const { uid: u, at } = JSON.parse(raw) as { uid?: string; at?: number };
+    return u === uid && typeof at === "number" && Date.now() - at < PULLED_WINDOW_MS;
+  } catch {
+    return false;
+  }
+}
 
 let status: Status = "off";
 let activeUid: string | null = null;
@@ -129,6 +151,7 @@ export async function startSync(uid: string): Promise<boolean> {
   }
 
   const synced = read(UID) === uid;
+  const justPulled = synced && takeJustPulled(uid);
   const dirty = synced ? dirtySet() : new Set<string>();
   const kept: Record<string, string> = {};
   let replaced = false;
@@ -136,7 +159,7 @@ export async function startSync(uid: string): Promise<boolean> {
 
   for (const key of SYNC_KEYS) {
     const local = read(key);
-    const action = decide({ local, server: rows[key] ?? null, synced, dirty: dirty.has(key) });
+    const action = decide({ local, server: rows[key] ?? null, synced, dirty: dirty.has(key), justPulled });
     if (action === "push") pushes.push(key);
     else if (action === "pull" || action === "pull-keep-local") {
       if (action === "pull-keep-local" && local !== null) kept[key] = local;
@@ -152,13 +175,11 @@ export async function startSync(uid: string): Promise<boolean> {
       localStorage.setItem(KEPT, JSON.stringify({ at: Date.now(), data: kept }));
     }
     localStorage.setItem(UID, uid);
+    if (replaced) sessionStorage.setItem(PULLED, JSON.stringify({ uid, at: Date.now() }));
   } catch {}
 
-  const results = await Promise.all(pushes.map((k) => put(k)));
-  pushes.forEach((k, i) => markDirty(k, !results[i]));
+  // Watch for changes before waiting on the uploads, so nothing written meanwhile is missed.
   ready = true;
-  setStatus(results.every(Boolean) ? "synced" : "error");
-
   stopWatching?.();
   stopWatching = onPersist((key) => {
     if (!ready || !isSyncKey(key)) return;
@@ -166,6 +187,13 @@ export async function startSync(uid: string): Promise<boolean> {
     setStatus("syncing");
     schedule(key);
   });
+
+  pushes.forEach((k) => markDirty(k, true));
+  const results = await Promise.all(pushes.map((k) => put(k)));
+  pushes.forEach((k, i) => {
+    if (results[i] && !timers.has(k)) markDirty(k, false);
+  });
+  if (!timers.size) setStatus(results.every(Boolean) ? "synced" : "error");
   return replaced;
 }
 

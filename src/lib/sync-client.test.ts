@@ -23,4 +23,8 @@ describe("decide", () => {
   it("parks local data when a never-synced device meets different account data", () => {
     expect(decide({ ...base, local: "1", server: "2" })).toBe("pull-keep-local");
   });
+  it("uploads after a sync reload instead of pulling again, so a store that rewrites itself on load cannot loop", () => {
+    expect(decide({ ...base, local: "rescheduled", server: "overdue", synced: true, justPulled: true })).toBe("push");
+    expect(decide({ ...base, local: "same", server: "same", synced: true, justPulled: true })).toBe("none");
+  });
 });
