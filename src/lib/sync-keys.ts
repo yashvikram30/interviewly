@@ -11,6 +11,7 @@ export const SYNC_KEYS = [
   "csplan.striver",
   "csplan.drill",
   "csplan.mc",
+  "csplan.companies",
 ] as const;
 export type SyncKey = (typeof SYNC_KEYS)[number];
 

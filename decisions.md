@@ -491,6 +491,21 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 - **[removed] Public Striver pages** (`/striver-sheet` and `/striver-sheet/[slug]`) were removed on 2026-12-08 at the
   user's request. Both paths redirect permanently to `/dsa` (`next.config.ts`). The tracker (`/striver`), the drill
   and `/machine-coding` redirect to sign-in, so they are not in the sitemap.
+- **[built] Company-wise DSA problems** at `/dsa/companies` (search across 774 companies) and `/dsa/companies/[slug]`
+  (774 static pages). Data is built by `npm run companies:build -- <folder>` (`scripts/build-companies.ts`) from four
+  public GitHub datasets of LeetCode company tags, cloned with full history: liquidslr/leetcode-company-wise-problems
+  (13 snapshots, Dec 2024 to 20 Oct 2026), snehasishroy/leetcode-companywise-interview-questions (5 snapshots, Jul 2025
+  to Jul 2026), krishnadey30/LeetCode-Questions-CompanyWise (2020 to 2022) and hxu296/leetcode-company-wise-problems-2022
+  (MIT, to May 2022). Each snapshot's 30-day, 3-month and 6-month lists become dated windows. A problem shows its most
+  recent window as "Last asked" and the calendar years it was seen in. "How often" is the company's frequency from the
+  newest full list. Focus topics are the problems' LeetCode topics weighted by frequency, from the last 6 months when
+  there are at least 15 such problems, else all time. SQL, shell, pandas and JavaScript study-plan problems are dropped.
+  Only titles, slugs, difficulty, topics and frequency are kept, and the page credits the sources. Three of the four
+  repos have no license file, so reuse is a judgement call; drop them from the build if that changes.
+  Tracking lives in `csplan.companies` (synced): a global mode (green/yellow/red with the Striver review schedule, or
+  checkmarks), marks keyed by LeetCode slug so they carry across companies, and reviews keyed by `problemKey(slug)`
+  (FNV-1a), which reuses `striver-schedule.ts`. Company reviews show on the company pages; the daily email does not
+  include them yet. Pages under 10 problems are `noindex` and left out of the sitemap.
 - **[built] Public machine-coding syllabus** at `/machine-coding-course` (in `(platform)`): the five-step problem loop, the
   three levels with their phases, items and gates, all read from `data/machine-coding.ts`. It links to the gated
   `/machine-coding` tracker. Resource links are left off the page on purpose.
@@ -500,6 +515,9 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-09:** On phones (760px and below) the landing bar now matches the app bar: logo, account and the menu button that opens the app drawer; the round links and the theme switch (now in the drawer footer) are hidden there (commit ec5cc4f). Replaces the two-row phone layout from c3a0963.
+- **2026-12-09:** Phone layout fix for the top bars (commit c3a0963). The landing header keeps the logo and account on the first row and puts the four round links on a second row that scrolls sideways; at 375px all four fit. An old 520px rule hid `.grow`, which left the account and menu buttons next to the logo on phones in both the landing and the app top bar.
+- **2026-12-09:** Added company-wise DSA problems (see the built entry): a searchable company list, a page per company with "last asked" windows, years, focus topics and difficulty counts, and a tracker with two modes (Striver colours with reviews, or checkmarks) and filters for when asked, difficulty, topic and status. The /dsa "By company" card is live and the drawer has a "By company" link. Removed "no account needed" from the AI-enabled interview guide and the README.
 - **2026-12-09:** Home hero headline is now "Ace interviews in the AI era.", and the line under the buttons was cut from "Free. No account needed." to "Free." (user request).
 - **2026-12-09:** Home hero headline changed from "Practise all four interview rounds." to "Dominate coding interviews in the AI era." at the user's request (copywriting skill, point edit). The subhead, buttons and page metadata are unchanged.
 - **2026-12-08:** Navigation: the pages you open (DSA, the Striver sheet, Debug, the course, machine coding) keep the slim app bar (logo, account, menu), and the public pages keep the header with the four round links. A one-header-everywhere attempt was reverted because the slim bar was better inside the app. `/dsa` moved out of `(platform)` into `src/app/dsa` with `BareShell`, and was redesigned to match the Striver page (eyebrow, title, lead, then cards in a grid). The drawer now groups links by round, using the same names and order as the public header (DSA, Machine coding, Debugging, CS course), and adds the DSA overview, the machine coding syllabus and the interview guide. The public Striver pages were removed (see above), and so was the home footer link to them.

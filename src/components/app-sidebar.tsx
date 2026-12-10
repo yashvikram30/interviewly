@@ -19,6 +19,7 @@ const SECTIONS: { name: string; links: SideLink[] }[] = [
       { href: "/dsa", label: "Overview" },
       { href: "/striver", label: "Striver sheet" },
       { href: "/striver/drill", label: "Daily drill" },
+      { href: "/dsa/companies", label: "By company", also: ["/dsa/companies/"] },
     ],
   },
   {

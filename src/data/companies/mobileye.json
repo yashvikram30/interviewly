@@ -1,0 +1,1 @@
+{"slug":"mobileye","name":"Mobileye","asOf":"2026-08-16","focusBasis":"all","focus":[{"topic":"Hash Table","share":50},{"topic":"Linked List","share":50},{"topic":"Design","share":1},{"topic":"Doubly-Linked List","share":1}],"problems":[{"s":"copy-list-with-random-pointer","f":100,"from":null,"to":"2026-08-16","y":[]},{"s":"lru-cache","f":0,"from":null,"to":"2026-05-24","y":[]}]}
