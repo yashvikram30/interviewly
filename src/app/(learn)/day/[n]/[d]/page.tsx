@@ -9,6 +9,10 @@ import { getCurriculum } from "@/lib/curriculum";
 import { dayHref, type Day } from "@/lib/curriculum-types";
 import { findDay, stepInfo } from "@/lib/day-data";
 
+// Weeks after PRERENDER_WEEKS render on first visit. Everything on the page comes from the day in the URL,
+// so there is no useful shell to show before the params are known: let the navigation wait for the page.
+export const instant = false;
+
 export async function generateStaticParams() {
   const c = await getCurriculum();
   return c.weeks.slice(0, PRERENDER_WEEKS).flatMap((w) => w.days.map((d) => ({ n: String(w.number), d: String(d.numberInWeek) })));

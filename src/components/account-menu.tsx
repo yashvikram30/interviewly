@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { useSession } from "next-auth/react";
 import { signOutAndClear } from "@/lib/sign-out";
 import { usePopover } from "@/lib/use-popover";
@@ -12,6 +13,16 @@ import { Avatar } from "./avatar";
  * With `cta`, signed-out visitors also see a plain "Start free" button beside it.
  */
 export function AccountMenu({ cta = false }: { cta?: boolean }) {
+  // usePathname suspends on course pages that render on first visit; the boundary keeps the rest of the
+  // page from waiting on it. The menu shows nothing until the session loads anyway, so the fallback is empty.
+  return (
+    <Suspense fallback={null}>
+      <AccountMenuInner cta={cta} />
+    </Suspense>
+  );
+}
+
+function AccountMenuInner({ cta }: { cta: boolean }) {
   const { data, status } = useSession();
   const pathname = usePathname();
   const { open, setOpen, root } = usePopover(pathname);

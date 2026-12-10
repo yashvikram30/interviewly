@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
 import { Icon } from "./icons";
@@ -57,24 +57,34 @@ const under = (pathname: string, p: string) =>
 export const isCoursePath = (pathname: string) =>
   pathname === "/plan" || COURSE_PATHS.some((p) => under(pathname, p));
 
-/**
- * The app's one navigation surface: both products and their pages, the course outline when you are in the
- * course, and search, theme and account at the bottom. It slides in from the right, opened by the top bar's menu button.
- */
-export function AppSidebar({
-  open,
-  onNavigate,
-  onSearch,
-  onFocus,
-  outline,
-}: {
+type SidebarProps = {
   open: boolean;
   onNavigate: () => void;
   onSearch?: () => void;
   onFocus?: () => void;
+  /** The course outline, shown under Syllabus on course pages. */
   outline?: React.ReactNode;
-}) {
+};
+
+/**
+ * The sidebar reads the URL, which suspends on course pages that render on first visit. The boundary keeps
+ * the page itself from waiting; the drawer is closed until opened, so an empty fallback is never seen.
+ */
+export function AppSidebar(props: SidebarProps) {
+  return (
+    <Suspense fallback={null}>
+      <SidebarInner {...props} />
+    </Suspense>
+  );
+}
+
+/**
+ * The app's one navigation surface: both products and their pages, the course outline when you are in the
+ * course, and search, theme and account at the bottom. It slides in from the right, opened by the top bar's menu button.
+ */
+function SidebarInner({ open, onNavigate, onSearch, onFocus, outline: courseOutline }: SidebarProps) {
   const pathname = usePathname();
+  const outline = isCoursePath(pathname) ? courseOutline : undefined;
   // The most specific match wins, so /debug/random marks Random round and not Cases.
   const all = SECTIONS.flatMap((s) => s.links);
   const score = (l: SideLink) =>

@@ -1,7 +1,6 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { ViewTransition, useCallback, useEffect, useState } from "react";
-import { AppSidebar, isCoursePath } from "./app-sidebar";
+import { Suspense, ViewTransition, useCallback, useEffect, useState } from "react";
+import { AppSidebar } from "./app-sidebar";
 import { Icon } from "./icons";
 import { MobileBar } from "./mobile-bar";
 import { NavTree, type NavPhase } from "./nav-tree";
@@ -18,7 +17,6 @@ export function AppShell({
   search: SearchEntry[];
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [focus, setFocus] = useState(false);
@@ -89,17 +87,21 @@ export function AppShell({
           onNavigate={closeNav}
           onSearch={() => setSearchOpen(true)}
           onFocus={toggleFocus}
-          outline={isCoursePath(pathname) ? <NavTree phases={phases} onNavigate={closeNav} /> : undefined}
+          outline={<NavTree phases={phases} onNavigate={closeNav} />}
         />
         <main id="main" tabIndex={-1}>
           <ViewTransition default="page">{children}</ViewTransition>
         </main>
         <aside className="toc" aria-label="On this page">
-          <Toc />
+          <Suspense fallback={null}>
+            <Toc />
+          </Suspense>
         </aside>
       </div>
       <div className={"scrim" + (navOpen ? " open" : "")} onClick={closeNav} />
-      <QuickCapture />
+      <Suspense fallback={null}>
+        <QuickCapture />
+      </Suspense>
       <SearchDialog entries={search} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
