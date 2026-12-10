@@ -1051,6 +1051,84 @@ main:has(.brain) {
   background: none;
   padding: 0;
 }
+/* Syntax colours for code blocks (src/lib/highlight-code.tsx), the same palette as the workbench editor. */
+:root {
+  --hl-kw: #3b4fb8;
+  --hl-str: #1d6b45;
+  --hl-num: #9a5200;
+  --hl-com: #6b7686;
+  --hl-fn: #0a6785;
+}
+:root[data-theme="dark"] {
+  --hl-kw: #8fa2ff;
+  --hl-str: #7bd88f;
+  --hl-num: #f0b04f;
+  --hl-com: #7e8a9b;
+  --hl-fn: #6fd3e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hl-kw: #8fa2ff;
+    --hl-str: #7bd88f;
+    --hl-num: #f0b04f;
+    --hl-com: #7e8a9b;
+    --hl-fn: #6fd3e8;
+  }
+}
+pre .hl-kw { color: var(--hl-kw); }
+pre .hl-str { color: var(--hl-str); }
+pre .hl-num { color: var(--hl-num); }
+pre .hl-com { color: var(--hl-com); font-style: italic; }
+pre .hl-fn { color: var(--hl-fn); }
+pre .hl-def { font-weight: 600; }
+
+/* Code blocks with a copy button (src/components/code-frame.tsx). The pre's margins collapse through the
+   frame, so the button sits inside the block's top-right corner and stays put when the code scrolls sideways. */
+.code-frame {
+  position: relative;
+}
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.code-frame:hover .copy-btn,
+.copy-btn:focus-visible,
+.copy-btn.is-copied {
+  opacity: 1;
+}
+.copy-btn:hover {
+  color: var(--text);
+}
+.copy-btn.is-copied {
+  color: var(--text);
+}
+@media (hover: none) {
+  .copy-btn {
+    opacity: 1;
+  }
+}
+/* The revise blocks print their language in the same corner: move it left of the button. */
+.code-frame .rv-code::before {
+  right: 72px;
+}
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .md-table {
   overflow-x: auto;
   margin: 0.8em 0;
@@ -2224,15 +2302,61 @@ main.auth {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-top: 16px;
+  margin-top: 4px;
+}
+.sb-brand + .sb-group,
+.sb-search + .sb-group {
+  margin-top: 12px;
 }
 .sb-group h2 {
-  margin: 0 0 4px;
+  margin: 0;
+  border: 0;
+  font: inherit;
+}
+/* Section rows: a click shows that section's pages; only one section is open at a time. */
+.sb-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 42px;
   padding: 0 12px;
   border: 0;
-  font: 700 13px var(--sans);
-  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: 700 15px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.sb-section:hover {
+  background: var(--bg-hover);
+}
+.sb-section.is-current {
+  color: var(--accent-text);
+}
+.sb-chev {
   color: var(--muted);
+  transition: transform 0.15s;
+}
+.sb-group.is-open .sb-chev {
+  transform: rotate(90deg);
+}
+.sb-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 8px 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--line);
+}
+.sb-sub[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-chev {
+    transition: none;
+  }
 }
 .nav.sb a.sb-link {
   display: flex;

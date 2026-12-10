@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { MIN_HYPOTHESIS } from "@/lib/agent-constants";
 import { splitReply } from "@/lib/agent-reply";
 import { recordEvent, updateChat, useChats } from "@/lib/workbench-store";
+import { CodeFrame } from "../code-frame";
 import { Diff } from "../debug/results";
 import { useNowSeconds } from "./use-now";
 
@@ -173,9 +174,9 @@ export function ChatPanel({ scenarioId, files, testOutput, onApply }: Props) {
                     {part.text}
                   </p>
                 ) : part.kind === "code" ? (
-                  <pre key={j} className="wb-msg-code">
-                    {part.code}
-                  </pre>
+                  <CodeFrame key={j} text={part.code}>
+                    <pre className="wb-msg-code">{part.code}</pre>
+                  </CodeFrame>
                 ) : (
                   <div key={j} className="wb-msg-patch">
                     {files[part.file] === part.code ? (

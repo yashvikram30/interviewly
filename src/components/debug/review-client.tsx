@@ -3,7 +3,9 @@ import { useState } from "react";
 import { revealAnswer } from "@/app/(debug)/debug/actions";
 import type { AnswerKey, PublicScenario } from "@/lib/debug";
 import { runSuite, type SuiteResult } from "@/lib/debug-sandbox";
+import { highlight } from "@/lib/highlight-code";
 import { recordReview, useDebug } from "@/lib/debug-store";
+import { CodeFrame } from "../code-frame";
 import { Diff, TestRun } from "./results";
 
 type Ran = { failing: SuiteResult; regression: SuiteResult };
@@ -14,9 +16,11 @@ function Code({ name, code }: { name: string; code: string }) {
       <figcaption>
         <code>{name}</code>
       </figcaption>
-      <pre>
-        <code>{code}</code>
-      </pre>
+      <CodeFrame text={code}>
+        <pre>
+          <code>{highlight(code, name.endsWith(".py") ? "python" : "")}</code>
+        </pre>
+      </CodeFrame>
     </figure>
   );
 }

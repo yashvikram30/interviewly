@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CodeFrame } from "@/components/code-frame";
+import { highlight } from "./highlight-code";
 
 export type LinkTarget = { href: string; kind: "note" | "day" | "missing" };
 
@@ -80,10 +82,14 @@ export function Markdown({ text, resolve, onToggle }: Props) {
       i++;
       while (i < lines.length && !/^```\s*$/.test(lines[i])) body.push(lines[i++]);
       i++;
+      const lang = fence[1];
+      const code = body.join("\n");
       blocks.push(
-        <pre key={key++}>
-          <code>{body.join("\n")}</code>
-        </pre>,
+        <CodeFrame key={key++} text={code}>
+          <pre>
+            <code className={lang ? `language-${lang}` : undefined}>{highlight(code, lang)}</code>
+          </pre>
+        </CodeFrame>,
       );
       continue;
     }

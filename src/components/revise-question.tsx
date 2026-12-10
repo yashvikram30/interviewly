@@ -1,7 +1,9 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { SEC_LABEL, TYPE_LABEL, blankCount, type Code, type Question } from "@/data/revision/types";
+import { highlight } from "@/lib/highlight-code";
 import { answerText, grade, type Prepared, type Response, type Result } from "@/lib/revise-engine";
+import { CodeFrame } from "./code-frame";
 
 /** What the learner did with a question. `response` is null when they skipped it. */
 export type Outcome = { response: Response | null; result: Result };
@@ -25,9 +27,11 @@ export function Rich({ text }: { text: string }) {
 
 export function CodeBlock({ code }: { code: Code }) {
   return (
-    <pre className="rv-code" data-lang={code.lang}>
-      <code>{code.src}</code>
-    </pre>
+    <CodeFrame text={code.src}>
+      <pre className="rv-code" data-lang={code.lang}>
+        <code>{highlight(code.src, code.lang)}</code>
+      </pre>
+    </CodeFrame>
   );
 }
 

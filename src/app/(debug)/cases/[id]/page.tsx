@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CodeFrame } from "@/components/code-frame";
 import { DOMAIN_LABEL, allScenarios, getScenario } from "@/lib/debug";
+import { highlight } from "@/lib/highlight-code";
 import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 
 // A public, crawlable page for each case. It carries the symptom and the failing test, which the workbench
@@ -81,9 +83,11 @@ export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
 
       <h2>The failing test</h2>
       <p>This is the test you start with. Reproduce it, say what you think is wrong, then make the smallest fix.</p>
-      <pre className="dbg-casefile">
-        <code>{s.failingTest}</code>
-      </pre>
+      <CodeFrame text={s.failingTest}>
+        <pre className="dbg-casefile">
+          <code>{highlight(s.failingTest, "python")}</code>
+        </pre>
+      </CodeFrame>
 
       <h2>Files in the project</h2>
       <p>{fileNames.join(", ")}. You can run the tests and edit the code in the browser. Nothing is installed.</p>
