@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { ago, cleanPath, isBot, parseUserAgent, refHost, summarize, type Visit } from "./analytics";
+import {
+  ago,
+  change,
+  cleanPath,
+  duration,
+  isBot,
+  MAX_GAP_MS,
+  parseUserAgent,
+  refHost,
+  sectionOf,
+  summarize,
+  totals,
+  type Visit,
+} from "./analytics";
 
 const CHROME_MAC =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
@@ -151,6 +164,33 @@ describe("summarize", () => {
     expect(h.recent[0].path).toBe("/plan");
   });
 
+  it("counts sections by visitors, entry pages per session and cities", () => {
+    // s3 spans two browser ids, so CS course has four visitors.
+    expect(s.sections[0]).toEqual({ label: "CS course", views: 4, visitors: 4 });
+    expect(s.sections).toContainEqual({ label: "Home", views: 1, visitors: 1 });
+    expect(s.entries).toContainEqual({ label: "/", n: 1 });
+    expect(s.entries).toContainEqual({ label: "/plan", n: 1 });
+    expect(s.entries).toContainEqual({ label: "/revise", n: 1 });
+    expect(s.cities[0]).toEqual({ label: "Pune, India", n: 4 });
+  });
+
+  it("averages time per visit over multi-page sessions and fills the weekday-hour grid", () => {
+    // s1 lasts 1 s, s3 lasts 4 s; s2 has one view and is left out.
+    expect(s.avgSessionMs).toBe(2500);
+    // 1 Oct 2026 is a Thursday: row 3 from Monday.
+    expect(s.heat[3][0]).toBe(2);
+    expect(s.heat.flat().reduce((a, b) => a + b, 0)).toBe(5);
+  });
+
+  it("caps a long idle gap inside a session", () => {
+    const idle = summarize(
+      [visit({ at: 0, path: "/" }), visit({ at: 3 * 3_600_000, path: "/plan" })],
+      T0,
+      T0 + DAY,
+    );
+    expect(idle.avgSessionMs).toBe(MAX_GAP_MS);
+  });
+
   it("handles no visits", () => {
     const e = summarize([], T0, T0 + DAY);
     expect(e.views).toBe(0);
@@ -166,5 +206,42 @@ describe("ago", () => {
     expect(ago(new Date(now - 5 * 60_000), now)).toBe("5 min ago");
     expect(ago(new Date(now - 3 * 3_600_000), now)).toBe("3 h ago");
     expect(ago(new Date(now - 2 * DAY), now)).toBe("2 d ago");
+  });
+});
+
+describe("sectionOf", () => {
+  it("maps paths to the parts of the site", () => {
+    expect(sectionOf("/")).toBe("Home");
+    expect(sectionOf("/striver/drill")).toBe("DSA");
+    expect(sectionOf("/dsa/companies/google")).toBe("DSA");
+    expect(sectionOf("/machine-coding-course")).toBe("Machine coding");
+    expect(sectionOf("/cases/account-lost-update")).toBe("Debugging");
+    expect(sectionOf("/day/5/1/learn")).toBe("CS course");
+    expect(sectionOf("/settings")).toBe("Account");
+    expect(sectionOf("/dsa-old")).toBe("Other");
+  });
+});
+
+describe("totals, change and duration", () => {
+  it("counts distinct visitors and sessions", () => {
+    expect(
+      totals([
+        { vid: "a", sid: "1" },
+        { vid: "a", sid: "2" },
+        { vid: "b", sid: "3" },
+      ]),
+    ).toEqual({ views: 3, visitors: 2, sessions: 3 });
+  });
+  it("describes a change in words a glance can read", () => {
+    expect(change(12, 10)).toBe("+20%");
+    expect(change(6, 10)).toBe("−40%");
+    expect(change(10, 10)).toBe("no change");
+    expect(change(3, 0)).toBe("new");
+    expect(change(0, 0)).toBeNull();
+  });
+  it("formats durations", () => {
+    expect(duration(45_000)).toBe("45 s");
+    expect(duration(4 * 60_000)).toBe("4 min");
+    expect(duration(65 * 60_000)).toBe("1 h 5 min");
   });
 });

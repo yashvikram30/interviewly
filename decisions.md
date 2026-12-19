@@ -357,7 +357,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   - Either way, a user-typed base URL is out (server-side request forgery).
 - **[open] User management model.** Likely a `users` document per account (plan, usage counters) created on sign-in,
   higher limits for signed-in users than guests, and a usage and account view. Export and delete of an account's data
-  and an owner-only account list on the analytics page are candidates.
+  are candidates. (An owner-only account list on the analytics page was built on 2026-12-20.)
 - **[planned] A plan field on each account** so the free limits in section 7 can be raised later for a paid tier
   (about ₹100 a month for unlimited use). The limits are constants today and would become a function of the plan.
   No billing or payment code is planned yet.
@@ -515,6 +515,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-20:** The owner-only analytics page shows more. Visits: change against the previous period of the same length, returning visitors under Visitors, sign-in rate, time per visit (sessions of 2+ pages, gaps capped at 30 min so an idle tab does not count), a section table (DSA, Machine coding, Debugging, CS course, Home, Account, by path prefix in `sectionOf`), a weekday-by-hour heatmap in UTC with the busiest hour also in IST, first pages of a visit, and cities. Accounts (new, `src/lib/accounts.ts`): total accounts, joined and active in the range, accounts per synced feature with how many saved in the range, and the 50 latest active accounts with their features. Neither `sync` nor sign-in stores a sign-up date, so "joined" is the first signed-in page view still on record (visits expire after 400 days). The owner is left out by the `owner` flag on page views and by `ANALYTICS_OWNER_EMAIL`. Sync values are never loaded, only `uid`, `key`, `updated` and `email`. AI token use is not shown: `agent_days` keeps only two days.
 - **2026-12-11:** Fixed a reload loop after "Loaded your saved progress". The Striver sheet and company pages reschedule overdue reviews when they open; if that write landed before sync started, sync pulled the account's copy (overdue again) and reloaded, forever. Now the load after a sync reload (`csplan.sync-pulled` in sessionStorage, 60 s) uploads any difference instead of pulling, so sync reloads at most once. Sync also watches for writes before waiting on its first uploads. Test: `src/lib/sync-client.loop.test.ts`.
 - **2026-12-10:** Course pages after week 2 (not prerendered, see `PRERENDER_WEEKS`) no longer wait on the URL in the frame: the account menu, sidebar, "on this page" list and quick capture each read `usePathname()` inside their own `<Suspense>`, and `AppShell` reads none, so the course frame can prerender as a shell. The two `/day` pages set `instant = false`: their content comes entirely from the day in the URL, so they may block on params.
 - **2026-12-10:** The menu drawer's sections (DSA, Machine coding, Debugging, CS course) collapse. One opens at a time; the section of the page you're on starts open and is marked in the accent colour. Collapsed links stay in the HTML (`hidden`), so the page source still links every page.

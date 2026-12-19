@@ -35,6 +35,9 @@ main.an {
 .an-cards .card small + small {
   margin-top: 2px;
 }
+.an-cards .card b {
+  white-space: nowrap;
+}
 .an h2 {
   margin-top: 44px;
 }
@@ -148,4 +151,91 @@ main.an {
   .an h1 {
     font-size: 34px;
   }
+}
+
+/* Sections table: a small meter next to each share. */
+.an-share {
+  min-width: 160px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.an-meter {
+  display: inline-block;
+  vertical-align: middle;
+  width: 100px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.an-meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Weekday × hour heatmap. */
+.an-heat {
+  margin: 12px 0 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.an-heat-grid {
+  display: grid;
+  grid-template-columns: 36px repeat(24, minmax(14px, 1fr));
+  gap: 3px;
+  min-width: 460px;
+}
+.an-heat-row {
+  display: contents;
+}
+.an-heat-h,
+.an-heat-d {
+  font: 400 11px var(--sans);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.an-heat-d {
+  align-self: center;
+}
+.an-heat-c {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.an-heat-c[data-empty] {
+  background: var(--line);
+  opacity: 0.5;
+}
+.an-heat figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Accounts. */
+.an-grid-wide {
+  grid-template-columns: minmax(0, 640px);
+  margin-top: 16px;
+}
+.an-hint {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.an-active {
+  font-weight: 400;
+  color: var(--muted);
+}
+.an-h3 {
+  font: 600 14px var(--sans);
+  margin: 24px 0 8px;
+}
+.an-uses {
+  max-width: 320px;
+  font-size: 13.5px;
 }

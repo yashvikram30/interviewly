@@ -136,6 +136,44 @@ export type Person = {
 
 export type Bucket = { t: number; views: number; visitors: number };
 
+/** Views and distinct visitors for one part of the site. */
+export type SectionCount = { label: string; views: number; visitors: number };
+
+/** The parts of the site, matched by path prefix, in the order the dashboard lists them. */
+const SECTIONS: { label: string; prefixes: string[] }[] = [
+  { label: "DSA", prefixes: ["/dsa", "/striver"] },
+  { label: "Machine coding", prefixes: ["/machine-coding", "/machine-coding-course"] },
+  { label: "Debugging", prefixes: ["/debug", "/cases", "/guides"] },
+  {
+    label: "CS course",
+    prefixes: [
+      "/learn",
+      "/plan",
+      "/revise",
+      "/notes",
+      "/schedule",
+      "/start",
+      "/week",
+      "/day",
+      "/month",
+      "/foundations",
+      "/python",
+    ],
+  },
+  { label: "Account", prefixes: ["/profile", "/settings", "/signin"] },
+];
+
+/** Which part of the site a path belongs to: "Home" for the landing page, "Other" for the rest. */
+export function sectionOf(path: string): string {
+  if (path === "/") return "Home";
+  for (const s of SECTIONS)
+    if (s.prefixes.some((p) => path === p || path.startsWith(p + "/"))) return s.label;
+  return "Other";
+}
+
+/** A gap longer than this between two views of one session counts as this much: the tab was left open. */
+export const MAX_GAP_MS = 30 * 60_000;
+
 export type Summary = {
   views: number;
   visitors: number;
@@ -145,8 +183,16 @@ export type Summary = {
   series: Bucket[];
   bucket: "hour" | "day";
   pages: Count[];
+  /** The first page of each session. */
+  entries: Count[];
   referrers: Count[];
+  sections: SectionCount[];
   countries: Count[];
+  cities: Count[];
+  /** Mean time between the first and last view of sessions with two or more views, gaps capped. */
+  avgSessionMs: number | null;
+  /** Page views by UTC weekday (0 = Monday) and hour: heat[day][hour]. */
+  heat: number[][];
   devices: Count[];
   browsers: Count[];
   systems: Count[];
@@ -187,7 +233,12 @@ export function summarize(visits: Visit[], since: number, until: number): Summar
   for (let t = first; t < until; t += step) series.set(t, { views: 0, vids: new Set() });
 
   const vids = new Set<string>();
-  const sessions = new Map<string, { views: number; ref: string | null }>();
+  const sessions = new Map<
+    string,
+    { views: number; ref: string | null; entry: string; last: number; ms: number }
+  >();
+  const sectionMap = new Map<string, { views: number; vids: Set<string> }>();
+  const heat = Array.from({ length: 7 }, () => Array<number>(24).fill(0));
   const signedIn = new Set<string>();
   const people = new Map<string, Person & { sids: Set<string> }>();
 
@@ -199,10 +250,19 @@ export function summarize(visits: Visit[], since: number, until: number): Summar
       b.vids.add(v.vid);
     }
     vids.add(v.vid);
-    const s = sessions.get(v.sid) ?? { views: 0, ref: null };
+    const t = v.ts.getTime();
+    const s = sessions.get(v.sid) ?? { views: 0, ref: null, entry: v.path, last: t, ms: 0 };
+    s.ms += Math.min(MAX_GAP_MS, t - s.last);
+    s.last = t;
     s.views++;
     s.ref ??= v.ref;
     sessions.set(v.sid, s);
+    const sec = sectionMap.get(sectionOf(v.path)) ?? { views: 0, vids: new Set<string>() };
+    sec.views++;
+    sec.vids.add(v.vid);
+    sectionMap.set(sectionOf(v.path), sec);
+    // getUTCDay counts from Sunday; the grid starts on Monday.
+    heat[(v.ts.getUTCDay() + 6) % 7][v.ts.getUTCHours()]++;
     if (v.uid) signedIn.add(v.uid);
 
     const key = v.uid ?? v.vid;
@@ -238,6 +298,7 @@ export function summarize(visits: Visit[], since: number, until: number): Summar
   }
 
   const bounced = [...sessions.values()].filter((s) => s.views === 1).length;
+  const engaged = [...sessions.values()].filter((s) => s.views > 1);
   const refCounts = tally(
     [...sessions.values()].map((s) => s.ref ?? "Direct or unknown"),
     8,
@@ -255,11 +316,24 @@ export function summarize(visits: Visit[], since: number, until: number): Summar
       sorted.map((v) => v.path),
       10,
     ),
+    entries: tally(
+      [...sessions.values()].map((s) => s.entry),
+      8,
+    ),
     referrers: refCounts,
+    sections: [...sectionMap]
+      .map(([label, x]) => ({ label, views: x.views, visitors: x.vids.size }))
+      .sort((a, b) => b.visitors - a.visitors || b.views - a.views || a.label.localeCompare(b.label)),
     countries: tally(
       sorted.map((v) => countryName(v.country)),
       8,
     ),
+    cities: tally(
+      sorted.filter((v) => v.city).map((v) => place(v)),
+      8,
+    ),
+    avgSessionMs: engaged.length ? engaged.reduce((n, s) => n + s.ms, 0) / engaged.length : null,
+    heat,
     devices: tally(
       sorted.map((v) => v.device),
       3,
@@ -278,6 +352,33 @@ export function summarize(visits: Visit[], since: number, until: number): Summar
       .slice(0, 25),
     recent: sorted.slice(-40).reverse(),
   };
+}
+
+/** Views, visitors and sessions of a range, for comparing one range with the one before it. */
+export type Totals = { views: number; visitors: number; sessions: number };
+
+export function totals(rows: Pick<Visit, "vid" | "sid">[]): Totals {
+  return {
+    views: rows.length,
+    visitors: new Set(rows.map((r) => r.vid)).size,
+    sessions: new Set(rows.map((r) => r.sid)).size,
+  };
+}
+
+/** "+12%", "−40%", "new" when there was nothing before, null when both are zero. */
+export function change(now: number, before: number): string | null {
+  if (!before) return now ? "new" : null;
+  const pct = Math.round(((now - before) / before) * 100);
+  return pct === 0 ? "no change" : `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
+}
+
+/** "45 s", "4 min", "1 h 5 min". */
+export function duration(ms: number): string {
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s} s`;
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min`;
+  return `${Math.floor(m / 60)} h ${m % 60} min`;
 }
 
 /** "just now", "5 min ago", "3 h ago", "2 d ago". */
