@@ -1075,12 +1075,25 @@ main:has(.brain) {
     --hl-fn: #6fd3e8;
   }
 }
-pre .hl-kw { color: var(--hl-kw); }
-pre .hl-str { color: var(--hl-str); }
-pre .hl-num { color: var(--hl-num); }
-pre .hl-com { color: var(--hl-com); font-style: italic; }
-pre .hl-fn { color: var(--hl-fn); }
-pre .hl-def { font-weight: 600; }
+pre .hl-kw {
+  color: var(--hl-kw);
+}
+pre .hl-str {
+  color: var(--hl-str);
+}
+pre .hl-num {
+  color: var(--hl-num);
+}
+pre .hl-com {
+  color: var(--hl-com);
+  font-style: italic;
+}
+pre .hl-fn {
+  color: var(--hl-fn);
+}
+pre .hl-def {
+  font-weight: 600;
+}
 
 /* Code blocks with a copy button (src/components/code-frame.tsx). The pre's margins collapse through the
    frame, so the button sits inside the block's top-right corner and stays put when the code scrolls sideways. */
@@ -2624,7 +2637,9 @@ main {
   backdrop-filter: blur(3px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s var(--ease-apple), visibility 0.35s;
+  transition:
+    opacity 0.35s var(--ease-apple),
+    visibility 0.35s;
 }
 .scrim.open {
   opacity: 1;
@@ -2649,4 +2664,68 @@ main {
   .site-top .site-cta {
     display: none;
   }
+}
+
+/* Sign-in card for signed-out visitors who keep saving progress (components/save-nudge.tsx). */
+.save-nudge {
+  position: fixed;
+  z-index: 70;
+  right: 20px;
+  bottom: 20px;
+  width: min(340px, calc(100vw - 24px));
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.22);
+  animation: toast-in 0.18s ease-out;
+}
+.save-nudge p {
+  margin: 0;
+}
+.save-nudge-title {
+  font-weight: 700;
+}
+.save-nudge-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.save-nudge-google {
+  padding: 0.7rem 1rem;
+  font-size: 15px;
+}
+.save-nudge-later {
+  justify-self: center;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+}
+.save-nudge-later:hover {
+  color: var(--text);
+}
+@media (max-width: 520px) {
+  .save-nudge {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .save-nudge {
+    animation: none;
+  }
+}
+/* In-app sign-in buttons size to their content. */
+.wb-signin,
+.dbg-signin .auth-google {
+  width: auto;
+}
+.dbg-signin {
+  margin: -8px 0 20px;
 }

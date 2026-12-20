@@ -3,6 +3,7 @@ import { SessionProvider, useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { idleSync, startSync } from "@/lib/sync-client";
 import { toast } from "@/lib/toast";
+import { SaveNudge } from "./save-nudge";
 
 function Sync() {
   const { data, status } = useSession();
@@ -23,7 +24,7 @@ function Sync() {
     };
   }, [status, uid]);
 
-  return null;
+  return status === "unauthenticated" ? <SaveNudge /> : null;
 }
 
 /** Provides the sign-in session to the app and keeps a signed-in user's data saved to the server. */

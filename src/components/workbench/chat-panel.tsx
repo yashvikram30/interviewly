@@ -1,9 +1,11 @@
 "use client";
+import { useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import { MIN_HYPOTHESIS } from "@/lib/agent-constants";
 import { splitReply } from "@/lib/agent-reply";
 import { recordEvent, updateChat, useChats } from "@/lib/workbench-store";
 import { CodeFrame } from "../code-frame";
+import { GoogleButton } from "../signin-buttons";
 import { Diff } from "../debug/results";
 import { useNowSeconds } from "./use-now";
 
@@ -24,6 +26,9 @@ export function ChatPanel({ scenarioId, files, testOutput, onApply }: Props) {
   const messages = chat?.messages ?? [];
   const editable = Object.keys(files);
   const now = useNowSeconds();
+  const { status } = useSession();
+  const [needSignIn, setNeedSignIn] = useState(false);
+  const guest = status === "unauthenticated" || needSignIn;
 
   const [draft, setDraft] = useState("");
   const [hypothesis, setHypothesis] = useState("");
@@ -50,6 +55,7 @@ export function ChatPanel({ scenarioId, files, testOutput, onApply }: Props) {
         body: JSON.stringify({ scenarioId }),
       });
       const data = await res.json().catch(() => null);
+      if (res.status === 401 && data?.signIn) return setNeedSignIn(true);
       if (!res.ok || !data?.token) return setError(data?.error ?? "Could not start the chat. Try again.");
       updateChat(scenarioId, (c) => ({
         ...c,
@@ -132,9 +138,24 @@ export function ChatPanel({ scenarioId, files, testOutput, onApply }: Props) {
           <p className="wb-hint">
             Messages and your code are sent to a third-party AI service. Free models may keep what you send.
           </p>
-          <button type="button" className="wb-btn is-primary" onClick={() => void start()} disabled={busy}>
-            {busy ? "Starting…" : "Start chat"}
-          </button>
+          {guest ? (
+            <>
+              <p>
+                <b>Sign in to use the assistant.</b> It is free; the account keeps the message limits fair.
+                You can debug and run the tests without one.
+              </p>
+              <GoogleButton className="wb-signin" />
+            </>
+          ) : (
+            <button
+              type="button"
+              className="wb-btn is-primary"
+              onClick={() => void start()}
+              disabled={busy || status === "loading"}
+            >
+              {busy ? "Starting…" : "Start chat"}
+            </button>
+          )}
           {error && (
             <p className="wb-error" role="alert">
               {error}

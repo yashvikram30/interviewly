@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import { addTokens, clientIp, isSameOrigin, tokensToday, withinLimit } from "@/lib/agent-limits";
 import { getScenario } from "@/lib/debug";
 import {
@@ -61,6 +62,9 @@ export async function POST(req: Request) {
 
   const key = process.env.TOKEN_API_KEY;
   if (!key) return fallback("The mentor review is not set up here, so this is the basic report.");
+  // The mentor is a model call, so it is for signed-in accounts; guests keep the basic report.
+  const uid = (await auth())?.user?.id;
+  if (!uid) return fallback("Sign in to get the mentor's review. This is the basic report.");
 
   const day = dayKey();
   const budget = Number(process.env.DEBUG_DAILY_TOKEN_BUDGET) || 400_000;
@@ -68,7 +72,8 @@ export async function POST(req: Request) {
     const ip = clientIp(req);
     if (
       !(await withinLimit(`review:${ip}`, 60_000, 3)) ||
-      !(await withinLimit(`review-day:${ip}`, DAY_MS, 10))
+      !(await withinLimit(`review-day:${ip}`, DAY_MS, 10)) ||
+      !(await withinLimit(`review-user-day:${uid}`, DAY_MS, 10))
     ) {
       return fallback(
         "You have asked for several reviews recently, so this is the basic report. Try again later.",

@@ -17,7 +17,7 @@ const SID = "clamp-swapped-min-max";
 const scenario = getScenario(SID)!;
 const upstream = vi.fn();
 
-const token = () => newRound(SID, SECRET).token;
+const token = () => newRound(SID, "google:42", SECRET).token;
 const base = () => ({
   token: token(),
   phase: "explore" as const,
@@ -113,7 +113,7 @@ describe("POST /api/debug/agent", () => {
 
   it("rejects a forged or expired token", async () => {
     expect((await run(post({ ...base(), token: "forged.token" }))).status).toBe(401);
-    const expired = newRound(SID, SECRET, Date.now() - 3_600_000 * 2).token;
+    const expired = newRound(SID, "google:42", SECRET, Date.now() - 3_600_000 * 2).token;
     expect((await run(post({ ...base(), token: expired }))).status).toBe(401);
     expect(upstream).not.toHaveBeenCalled();
   });

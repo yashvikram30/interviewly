@@ -65,7 +65,8 @@ export async function POST(req: Request) {
     const ip = clientIp(req);
     if (
       !(await withinLimit(`agent:${ip}`, 60_000, 20)) ||
-      !(await withinLimit(`agent-day:${ip}`, DAY_MS, 150))
+      !(await withinLimit(`agent-day:${ip}`, DAY_MS, 150)) ||
+      !(await withinLimit(`agent-user-day:${claims.uid}`, DAY_MS, 150))
     ) {
       return json({ error: "Too many messages from your connection. Try again later." }, 429);
     }

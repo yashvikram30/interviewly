@@ -4,6 +4,8 @@ import { LLM_LIMITS } from "@/lib/llm-limits";
 
 const limits = { tokensToday: vi.fn(), addTokens: vi.fn(), withinLimit: vi.fn() };
 vi.mock("@/lib/agent-limits", async (orig) => ({ ...(await orig<object>()), ...limits }));
+const authMock = vi.fn();
+vi.mock("@/auth", () => ({ auth: () => authMock() }));
 
 const scenario = getScenario("clamp-swapped-min-max")!;
 const upstream = vi.fn();
@@ -59,11 +61,20 @@ beforeEach(() => {
   limits.withinLimit.mockResolvedValue(true);
   limits.tokensToday.mockResolvedValue(0);
   limits.addTokens.mockResolvedValue(undefined);
+  authMock.mockReset().mockResolvedValue({ user: { id: "google:42" } });
   upstream.mockReset().mockResolvedValue(reply(JSON.stringify(modelReport())));
   vi.stubGlobal("fetch", upstream);
 });
 
 describe("POST /api/debug/review", () => {
+  it("gives a guest the basic report without calling the model", async () => {
+    authMock.mockResolvedValue(null);
+    const data = await (await run(post(base()))).json();
+    expect(data.source).toBe("basic");
+    expect(data.note).toMatch(/Sign in/);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
   it("returns the mentor's report with the course links, and counts the tokens", async () => {
     const data = await (await run(post(base()))).json();
     expect(data.source).toBe("mentor");

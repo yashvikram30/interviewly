@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { useState } from "react";
 import { revealAnswer } from "@/app/(debug)/debug/actions";
 import type { AnswerKey } from "@/lib/debug";
@@ -8,6 +9,7 @@ import { describeEvent } from "@/lib/debug-session";
 import { requestReview } from "@/lib/review-request";
 import { useNowSeconds } from "@/components/workbench/use-now";
 import { allReports, useChats, useDrafts } from "@/lib/workbench-store";
+import { GoogleButton } from "../signin-buttons";
 import { ReportSkeleton } from "./report-skeleton";
 import { Diff } from "./results";
 
@@ -61,6 +63,7 @@ export function ReportClient({
   const stored = at === undefined ? chat?.report : reports.find((r) => r.at === at);
   const isLatest = !!stored && stored === chat?.report;
   const now = useNowSeconds();
+  const guest = useSession().status === "unauthenticated";
   const pending = at === undefined ? chat?.review : undefined;
   // A request that is still "loading" long after it started was lost (the tab closed mid-request).
   const lost = !!pending && !pending.error && now > 0 && now * 1000 - pending.at > 150_000;
@@ -139,6 +142,11 @@ export function ReportClient({
           {stored.note ?? "This is the basic report."} It is built from what you did in the round, with fixed
           rules.
         </p>
+      )}
+      {stored.source === "basic" && guest && (
+        <div className="dbg-signin">
+          <GoogleButton label="Sign in for the mentor review" />
+        </div>
       )}
       <header className="dbg-hero">
         <p className="dbg-hero-kicker">

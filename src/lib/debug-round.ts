@@ -3,13 +3,20 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 /** The limits of one chat round. The cap is enforced on the server, not trusted from the page. */
 export const ROUND = { messages: 12, minutes: 45 } as const;
 
-export type RoundClaims = { rid: string; sid: string; exp: number; cap: number };
+/** `uid` is the signed-in account the round was started for: only accounts get the assistant. */
+export type RoundClaims = { rid: string; sid: string; uid: string; exp: number; cap: number };
 
 const sign = (payload: string, secret: string) => createHmac("sha256", secret).update(payload).digest();
 
 /** A round token is `payload.signature`, signed with the server secret, so a client cannot raise its own cap. */
-export function newRound(sid: string, secret: string, now = Date.now(), rid: string = randomUUID()) {
-  const claims: RoundClaims = { rid, sid, exp: now + ROUND.minutes * 60_000, cap: ROUND.messages };
+export function newRound(
+  sid: string,
+  uid: string,
+  secret: string,
+  now = Date.now(),
+  rid: string = randomUUID(),
+) {
+  const claims: RoundClaims = { rid, sid, uid, exp: now + ROUND.minutes * 60_000, cap: ROUND.messages };
   const payload = Buffer.from(JSON.stringify(claims)).toString("base64url");
   return { token: `${payload}.${sign(payload, secret).toString("base64url")}`, claims };
 }
@@ -24,10 +31,12 @@ export function verifyRound(token: unknown, secret: string, now = Date.now()): R
   if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
   try {
     const c = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8")) as Partial<RoundClaims>;
-    if (typeof c.rid !== "string" || typeof c.sid !== "string") return null;
+    // Tokens from before rounds were tied to an account have no uid, and stop working.
+    if (typeof c.rid !== "string" || typeof c.sid !== "string" || typeof c.uid !== "string" || !c.uid)
+      return null;
     if (!Number.isFinite(c.exp) || !Number.isInteger(c.cap) || (c.cap as number) < 1) return null;
     if ((c.exp as number) <= now) return null;
-    return { rid: c.rid, sid: c.sid, exp: c.exp as number, cap: c.cap as number };
+    return { rid: c.rid, sid: c.sid, uid: c.uid, exp: c.exp as number, cap: c.cap as number };
   } catch {
     return null;
   }

@@ -206,7 +206,11 @@ synced for signed-in users.
   file. This works with any model, including weak free ones. `splitReply` also accepts `path=` or a `# file:` line as
   the first line inside the block (seen from the model in practice). A path outside the editable files is plain
   code, never a patch.
-- **[built] Round token** (`src/lib/debug-round.ts`): `base64url(JSON{rid, sid, exp, cap}) + "." +
+- **[built] Sign-in required for the model** (2026-12-20). `/api/debug/round` answers 401 `{signIn: true}` without a
+  session, and the round token carries the account id (`uid`), so only accounts can chat; tokens without `uid` are
+  rejected. `/api/debug/review` gives guests the basic report without calling the model. Debugging, running tests
+  and the basic report stay open to everyone.
+- **[built] Round token** (`src/lib/debug-round.ts`): `base64url(JSON{rid, sid, uid, exp, cap}) + "." +
 base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` and an expiry check. The cap is in
   the signed payload, so a modified client cannot raise it.
 - **[built] Enforcement is server-side**, in this order: same-origin check (`sec-fetch-site`), body size cap (120 KB),
@@ -225,6 +229,8 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
   | Starting rounds, per address | 10 a minute                               |
   | Daily token budget, everyone | 400,000 (env), from the gateway's `usage` |
   | Review requests, per address | 3 a minute, 10 a day                      |
+  | Messages, per account        | 150 a day                                 |
+  | Mentor reviews, per account  | 10 a day                                  |
 
   Counters are fixed-window buckets (`{_id: key:bucket, n}`) with expiry indexes.
 
@@ -515,6 +521,7 @@ base64url(HMAC-SHA256(payload, AUTH_SECRET))`, verified with `timingSafeEqual` a
 
 ## Changelog
 
+- **2026-12-20:** The AI assistant and the mentor review now need a Google sign-in (they are the only features that cost money per use). Guests see a sign-in card in the chat panel and a sign-in button under the basic report. Round tokens carry the account id, and each account gets 150 messages and 10 reviews a day on top of the per-address limits. Signed-out visitors who save progress at 3 separate moments (saves under 5 s apart count once, saves in a page's first 2 s are ignored) get a card asking them to sign in so the progress follows them; "Not now" snoozes it for 7 days on that device (`csplan.nudge`, not synced). The Striver sheet, daily drill and machine coding pages already required sign-in. Considered and rejected: requiring sign-in for the whole site, which would hide the lessons and company pages from search engines and lose first-time visitors.
 - **2026-12-20:** The owner-only analytics page shows more. Visits: change against the previous period of the same length, returning visitors under Visitors, sign-in rate, time per visit (sessions of 2+ pages, gaps capped at 30 min so an idle tab does not count), a section table (DSA, Machine coding, Debugging, CS course, Home, Account, by path prefix in `sectionOf`), a weekday-by-hour heatmap in UTC with the busiest hour also in IST, first pages of a visit, and cities. Accounts (new, `src/lib/accounts.ts`): total accounts, joined and active in the range, accounts per synced feature with how many saved in the range, and the 50 latest active accounts with their features. Neither `sync` nor sign-in stores a sign-up date, so "joined" is the first signed-in page view still on record (visits expire after 400 days). The owner is left out by the `owner` flag on page views and by `ANALYTICS_OWNER_EMAIL`. Sync values are never loaded, only `uid`, `key`, `updated` and `email`. AI token use is not shown: `agent_days` keeps only two days.
 - **2026-12-11:** Fixed a reload loop after "Loaded your saved progress". The Striver sheet and company pages reschedule overdue reviews when they open; if that write landed before sync started, sync pulled the account's copy (overdue again) and reloaded, forever. Now the load after a sync reload (`csplan.sync-pulled` in sessionStorage, 60 s) uploads any difference instead of pulling, so sync reloads at most once. Sync also watches for writes before waiting on its first uploads. Test: `src/lib/sync-client.loop.test.ts`.
 - **2026-12-10:** Course pages after week 2 (not prerendered, see `PRERENDER_WEEKS`) no longer wait on the URL in the frame: the account menu, sidebar, "on this page" list and quick capture each read `usePathname()` inside their own `<Suspense>`, and `AppShell` reads none, so the course frame can prerender as a shell. The two `/day` pages set `instant = false`: their content comes entirely from the day in the URL, so they may block on params.
