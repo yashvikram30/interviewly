@@ -1,6 +1,8 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   askedWhen,
+  COMPANY_ALIASES,
   companyKey,
   companySlug,
   csvRecords,
@@ -40,6 +42,9 @@ describe("keys", () => {
   it("matches company names across datasets", () => {
     expect(companyKey("Meta")).toBe(companyKey("facebook"));
     expect(companyKey("AQR Capital Management")).toBe(companyKey("aqr-capital-management"));
+    expect(companyKey("Snap")).toBe(companyKey("Snapchat"));
+    expect(companyKey("X")).toBe(companyKey("Twitter"));
+    expect(companyKey("Ola Cabs")).toBe(companyKey("OLA"));
   });
   it("makes URL slugs", () => {
     expect(companySlug("AT&T")).toBe("at-and-t");
@@ -113,5 +118,18 @@ describe("isDsa and displayName", () => {
     expect(displayName("tcs")).toBe("TCS");
     expect(displayName("josh technology")).toBe("Josh Technology");
     expect(displayName("eBay")).toBe("eBay");
+  });
+});
+
+describe("company aliases", () => {
+  it("point at a company that exists, and never chain", () => {
+    const slugs = new Set(
+      (JSON.parse(fs.readFileSync("src/data/companies/index.json", "utf8")).companies as { slug: string }[]).map((c) => c.slug),
+    );
+    for (const [from, to] of Object.entries(COMPANY_ALIASES)) {
+      expect(slugs.has(to), `${from} -> ${to}`).toBe(true);
+      expect(slugs.has(from), `${from} should have no page of its own`).toBe(false);
+      expect(COMPANY_ALIASES[to]).toBeUndefined();
+    }
   });
 });

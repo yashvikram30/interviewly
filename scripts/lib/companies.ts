@@ -1,6 +1,8 @@
 // Pure helpers for scripts/build-companies.ts: CSV parsing, company and problem keys, and folding many dated
 // sightings of a problem into "when was it last asked" and "in which years". Tested in companies.test.ts.
 
+import aliasData from "../../src/data/company-aliases.json";
+
 /** Parses CSV text with quoted fields ("a, b"), doubled quotes and CRLF line ends. */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -46,10 +48,21 @@ export function slugFromUrl(url: string): string | null {
   return m ? m[1].toLowerCase() : null;
 }
 
-/** Datasets name companies differently ("Meta", "meta", "facebook_6months"); this key matches them up. */
-const ALIASES: Record<string, string> = { facebook: "meta", googl: "google", jpmorganchase: "jpmorgan" };
+/** Old company slug -> the one slug that replaced it ("snap" -> "snapchat"). Also drives the redirects in next.config.ts. */
+export const COMPANY_ALIASES: Record<string, string> = aliasData.aliases;
+/** Display names for merged companies, by canonical slug. */
+export const COMPANY_NAMES: Record<string, string> = aliasData.names;
+
+const squash = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Datasets name companies differently ("Meta", "meta", "facebook_6months", "Snap" / "Snapchat"); this key matches them up. */
+const ALIASES: Record<string, string> = {
+  facebook: "meta",
+  googl: "google",
+  jpmorganchase: "jpmorgan",
+  ...Object.fromEntries(Object.entries(COMPANY_ALIASES).map(([from, to]) => [squash(from), squash(to)])),
+};
 export function companyKey(name: string): string {
-  const k = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const k = squash(name);
   return ALIASES[k] ?? k;
 }
 
@@ -172,6 +185,8 @@ export function isDsa(slug: string, topics: readonly string[] | undefined): bool
 
 /** Folder names like "tcs" or "josh technology" read as "TCS" and "Josh Technology". */
 export function displayName(name: string): string {
+  const merged = COMPANY_NAMES[companySlug(name)] ?? COMPANY_NAMES[companySlug(COMPANY_ALIASES[companySlug(name)] ?? "")];
+  if (merged) return merged;
   if (name !== name.toLowerCase()) return name;
   if (/^[a-z]{2,3}$/.test(name)) return name.toUpperCase();
   return titleCase(name);

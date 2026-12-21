@@ -1,0 +1,34 @@
+{
+  "aliases": {
+    "snap": "snapchat",
+    "palantir-technologies": "palantir",
+    "ola-cabs": "ola",
+    "x": "twitter",
+    "cruise-automation": "cruise",
+    "hrt": "hudson-river-trading",
+    "kla-tencor": "kla",
+    "airbus-se": "airbus",
+    "aqr-capital-management-llc": "aqr-capital-management",
+    "dxc-technology": "dxc",
+    "veeva-systems": "veeva",
+    "virtu-financial": "virtu",
+    "tower-research": "tower-research-capital",
+    "wissen": "wissen-technology",
+    "lowe": "lowe-s",
+    "lendingkart-technologies": "lendingkart"
+  },
+  "names": {
+    "snapchat": "Snapchat",
+    "palantir": "Palantir",
+    "ola": "Ola",
+    "twitter": "Twitter",
+    "cruise": "Cruise",
+    "hudson-river-trading": "Hudson River Trading",
+    "kla": "KLA",
+    "airbus": "Airbus",
+    "dxc": "DXC",
+    "veeva": "Veeva",
+    "virtu": "Virtu",
+    "lowe-s": "Lowe's"
+  }
+}

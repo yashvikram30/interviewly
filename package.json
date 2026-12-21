@@ -16,7 +16,8 @@
     "data:build": "tsx scripts/build-data.ts",
     "debug:build": "tsx scripts/build-debug.ts",
     "drill:build": "tsx scripts/build-drill.ts",
-    "companies:build": "tsx scripts/build-companies.ts"
+    "companies:build": "tsx scripts/build-companies.ts",
+    "companies:merge": "tsx scripts/merge-company-aliases.ts"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
