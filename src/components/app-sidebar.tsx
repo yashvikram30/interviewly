@@ -12,7 +12,7 @@ type SideLink = { href: string; label: string; also?: string[] };
 // Paths that belong to Course: the syllabus and everything inside it.
 const COURSE_PATHS = ["/week", "/day", "/month", "/foundations", "/python"];
 
-// Grouped by round, in the same order and with the same names as the top bar (see site-nav.tsx).
+// Grouped by round, in the same order and with the same names as the top bar.
 const SECTIONS: { name: string; links: SideLink[] }[] = [
   {
     name: "DSA",

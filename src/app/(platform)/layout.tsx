@@ -1,16 +1,11 @@
-import { SiteHeader } from "@/components/site-header";
+import { BareShell } from "@/components/bare-shell";
 
-// The marketing home: a simple top bar, no app sidebar. Everything past this page lives in the app shell.
+// The marketing home, the interview guide and the machine coding syllabus sit in the same slim app frame (logo,
+// account, menu and drawer) as the rest of the site. There is no separate top bar with round links any more.
 export default function PlatformLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="site">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main id="main" tabIndex={-1}>
-        {children}
-      </main>
-    </div>
+    <BareShell wide className="site">
+      {children}
+    </BareShell>
   );
 }
