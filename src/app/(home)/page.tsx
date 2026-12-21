@@ -101,29 +101,41 @@ export default async function PlatformHome() {
         </div>
       </section>
 
-      <section className="plt-companies" aria-labelledby="plt-co-title">
-        <div className="plt-wrap">
-          <span className="plt-co-eyebrow">Company-wise DSA</span>
-          <h2 id="plt-co-title">Practise the problems your target company actually asks.</h2>
-          <p className="plt-co-sub">
-            Pick from {companyCount} companies. See every LeetCode problem each one has asked, when it was last asked,
-            and which topics to focus on. Free, with no sign-in.
-          </p>
-          <ul className="plt-co-chips">
-            {topCompanies.map((co) => (
-              <li key={co.slug}>
-                <Link href={`/dsa/companies/${co.slug}`}>
+      <section className="plt-row plt-row-flip">
+        <div className="plt-wrap plt-row-grid">
+          <div className="plt-mock plt-co-list">
+            <div className="plt-mock-bar">
+              <b>Most asked</b>
+              <span>{companyCount} companies</span>
+            </div>
+            {topCompanies.slice(0, 6).map((co) => (
+              <Link key={co.slug} href={`/dsa/companies/${co.slug}`} className="plt-day-row">
+                <span className="plt-sheet-dot is-yellow" />
+                <span>
                   <b>{co.name}</b>
-                  <span>{co.total} LeetCode questions</span>
-                </Link>
-              </li>
+                  <small>{co.total} LeetCode questions</small>
+                </span>
+                <span className="plt-count">Open</span>
+              </Link>
             ))}
-          </ul>
-          <p className="plt-cta">
-            <Link className="btn primary big" href="/dsa/companies">
-              Browse all {companyCount} companies
-            </Link>
-          </p>
+          </div>
+          <div className="plt-copy">
+            <h2>Practise the problems your target company actually asks.</h2>
+            <p>
+              Pick from {companyCount} companies and see every LeetCode problem each one has asked, when it was last
+              asked, and which topics to focus on.
+            </p>
+            <ul>
+              <li>Filter by difficulty, topic and how recently a problem came up.</li>
+              <li>Track each problem with colours and scheduled reviews, or plain checkmarks.</li>
+              <li>Free, and no sign-in needed to browse.</li>
+            </ul>
+            <p>
+              <Link className="plt-link" href="/dsa/companies">
+                Browse all {companyCount} companies
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
