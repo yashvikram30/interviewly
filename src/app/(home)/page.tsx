@@ -68,9 +68,6 @@ export default async function PlatformHome() {
             <Link className="btn big" href="/debug">
               Fix a broken program
             </Link>
-            <Link className="btn big" href="/plan">
-              Start the course
-            </Link>
           </div>
           <p className="plt-fine">Free. No sign-in needed for company lists.</p>
         </div>
