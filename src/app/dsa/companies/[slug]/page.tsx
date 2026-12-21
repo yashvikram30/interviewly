@@ -48,6 +48,17 @@ export default async function CompanyPage({ params }: PageProps<"/dsa/companies/
   const byDiff = (["E", "M", "H"] as const).map((d) => [d, c.problems.filter((p) => p.difficulty === d).length] as const);
   const topShare = Math.max(1, ...c.focus.map((f) => f.share));
 
+  // Similar companies: the nearest in size among the indexed ones, so every page links to eight others.
+  const ranked = COMPANIES.companies.filter((o) => o.total >= MIN_INDEXED).sort((a, b) => b.total - a.total);
+  const at = ranked.findIndex((o) => o.slug === c.slug);
+  const centre = at === -1 ? ranked.findIndex((o) => o.total <= total) : at;
+  const similar = ranked
+    .filter((o) => o.slug !== c.slug)
+    .map((o) => [o, Math.abs(ranked.indexOf(o) - centre)] as const)
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 8)
+    .map(([o]) => o);
+
   const structured = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -113,6 +124,22 @@ export default async function CompanyPage({ params }: PageProps<"/dsa/companies/
       </section>
 
       <CompanyTracker company={c.name} problems={c.problems} asOf={COMPANIES.asOf} />
+
+      {similar.length > 0 && (
+        <section className="co-similar" aria-labelledby="co-similar-title">
+          <h2 id="co-similar-title">Similar companies</h2>
+          <ul className="co-list">
+            {similar.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/dsa/companies/${o.slug}`}>
+                  <b>{o.name}</b>
+                  <span>{o.total} LeetCode questions</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="co-sources">
         <p>

@@ -4,11 +4,19 @@ import { useMemo, useState } from "react";
 import type { CompanyIndexEntry } from "@/lib/company-types";
 
 /** Every company as a link, with a search box. All links are in the server HTML, so crawlers find each page. */
-export function CompanyList({ companies }: { companies: CompanyIndexEntry[] }) {
+export function CompanyList({
+  companies,
+  limit,
+}: {
+  companies: CompanyIndexEntry[];
+  /** Without a search, show only this many (the caller sorts them); a search always looks through every company. */
+  limit?: number;
+}) {
   const [query, setQuery] = useState("");
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? companies.filter((c) => c.name.toLowerCase().includes(q)) : companies;
+    if (q) return companies.filter((c) => c.name.toLowerCase().includes(q));
+    return limit ? companies.slice(0, limit) : companies;
   }, [companies, query]);
 
   return (
@@ -23,7 +31,11 @@ export function CompanyList({ companies }: { companies: CompanyIndexEntry[] }) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <p className="co-count" role="status">
-          {shown.length === companies.length ? `${companies.length} companies` : `${shown.length} found`}
+          {query.trim()
+            ? `${shown.length} found`
+            : limit
+              ? `Top ${shown.length} of ${companies.length} companies`
+              : `${companies.length} companies`}
         </p>
       </div>
       {shown.length === 0 ? (
@@ -35,7 +47,7 @@ export function CompanyList({ companies }: { companies: CompanyIndexEntry[] }) {
               <Link href={`/dsa/companies/${c.slug}`}>
                 <b>{c.name}</b>
                 <span>
-                  {c.total} problem{c.total === 1 ? "" : "s"}
+                  {c.total} LeetCode question{c.total === 1 ? "" : "s"}
                   {c.recent > 0 && <em>{c.recent} in the last 6 months</em>}
                 </span>
               </Link>

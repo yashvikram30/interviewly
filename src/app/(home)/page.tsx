@@ -24,7 +24,7 @@ export default async function PlatformHome() {
     .filter((co) => co.total >= MIN_INDEXED)
     .sort((a, b) => b.total - a.total)
     .slice(0, 16);
-  const companyCount = COMPANIES.companies.filter((co) => co.total >= MIN_INDEXED).length;
+  const companyCount = COMPANIES.companies.length;
   const layers = c.phases
     .map((p) => ({ p, weeks: c.weeks.filter((w) => w.phase === p.slug) }))
     .filter((l) => l.weeks.length > 0);
@@ -117,7 +117,7 @@ export default async function PlatformHome() {
               <li key={co.slug}>
                 <Link href={`/dsa/companies/${co.slug}`}>
                   <b>{co.name}</b>
-                  <span>{co.total} problems</span>
+                  <span>{co.total} LeetCode questions</span>
                 </Link>
               </li>
             ))}
