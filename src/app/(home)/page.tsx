@@ -3,12 +3,13 @@ import { ContinueStrip } from "@/components/continue-strip";
 import { PatchReview } from "@/components/patch-review";
 import { QUESTIONS } from "@/data/revision";
 import { getCurriculum } from "@/lib/curriculum";
+import { COMPANIES, MIN_INDEXED } from "@/lib/companies";
 import { allScenarios } from "@/lib/debug";
 import { DSA_ENABLED } from "@/lib/day-steps";
 import { planDays } from "@/lib/plan-days";
 import { GITHUB_URL, SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 import type { CSSProperties } from "react";
-import "./platform.css";
+import "../(platform)/platform.css";
 
 /** 0 for the first layer up to 100 for the last: drives the ink-to-cobalt colour of the course map. */
 const tone = (i: number, n: number): CSSProperties =>
@@ -19,6 +20,11 @@ export default async function PlatformHome() {
   const scenarios = allScenarios();
   const cases = scenarios.length;
   const days = planDays(c).map(({ id, week, day, title }) => ({ id, week, day, title }));
+  const topCompanies = COMPANIES.companies
+    .filter((co) => co.total >= MIN_INDEXED)
+    .sort((a, b) => b.total - a.total)
+    .slice(0, 16);
+  const companyCount = COMPANIES.companies.filter((co) => co.total >= MIN_INDEXED).length;
   const layers = c.phases
     .map((p) => ({ p, weeks: c.weeks.filter((w) => w.phase === p.slug) }))
     .filter((l) => l.weeks.length > 0);
@@ -56,14 +62,17 @@ export default async function PlatformHome() {
             course on how computers work.
           </p>
           <div className="plt-cta">
-            <Link className="btn primary big" href="/debug">
+            <Link className="btn primary big" href="/dsa/companies">
+              Company-wise problems
+            </Link>
+            <Link className="btn big" href="/debug">
               Fix a broken program
             </Link>
             <Link className="btn big" href="/plan">
               Start the course
             </Link>
           </div>
-          <p className="plt-fine">Free.</p>
+          <p className="plt-fine">Free. No sign-in needed for company lists.</p>
         </div>
         <div className="plt-wrap plt-demo-wrap">
           <PatchReview />
@@ -92,6 +101,32 @@ export default async function PlatformHome() {
               <dd>and open source</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section className="plt-companies" aria-labelledby="plt-co-title">
+        <div className="plt-wrap">
+          <span className="plt-co-eyebrow">Company-wise DSA</span>
+          <h2 id="plt-co-title">Practise the problems your target company actually asks.</h2>
+          <p className="plt-co-sub">
+            Pick from {companyCount} companies. See every LeetCode problem each one has asked, when it was last asked,
+            and which topics to focus on. Free, with no sign-in.
+          </p>
+          <ul className="plt-co-chips">
+            {topCompanies.map((co) => (
+              <li key={co.slug}>
+                <Link href={`/dsa/companies/${co.slug}`}>
+                  <b>{co.name}</b>
+                  <span>{co.total} problems</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="plt-cta">
+            <Link className="btn primary big" href="/dsa/companies">
+              Browse all {companyCount} companies
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -325,6 +360,7 @@ export default async function PlatformHome() {
           </nav>
           <nav aria-label="Practice">
             <h2>Practice</h2>
+            <Link href="/dsa/companies">Company-wise problems</Link>
             <Link href="/striver">Striver 180 sheet</Link>
             <Link href="/machine-coding">Machine coding</Link>
             <Link href="/machine-coding-course">Machine coding syllabus</Link>

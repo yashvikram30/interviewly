@@ -721,3 +721,69 @@
   font-size: 20px;
   margin: 28px 0 6px;
 }
+
+/* Company-wise DSA: the loudest block on the home page after the hero. */
+.plt-companies {
+  padding: 72px 0;
+  border-block: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: linear-gradient(180deg, rgba(255, 122, 48, 0.1), transparent 70%);
+  text-align: center;
+}
+.plt-co-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent, #ff7a30);
+  color: #1a1210;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.plt-companies h2 {
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1.05;
+  max-width: 18em;
+  margin: 0 auto;
+}
+.plt-co-sub {
+  max-width: 40em;
+  margin: 18px auto 0;
+  color: var(--muted, #b9a99d);
+}
+.plt-co-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px auto 28px;
+  padding: 0;
+  list-style: none;
+  max-width: 920px;
+}
+.plt-co-chips a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+  padding: 12px 18px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
+}
+.plt-co-chips a:hover {
+  border-color: var(--accent, #ff7a30);
+}
+.plt-co-chips b {
+  font-size: 16px;
+}
+.plt-co-chips span {
+  font-size: 13px;
+  color: var(--muted, #b9a99d);
+}
+.plt-companies .plt-cta {
+  justify-content: center;
+}
