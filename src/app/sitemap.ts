@@ -26,8 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...COMPANIES.companies.filter((c) => c.total >= MIN_INDEXED).map((c) => at(`/dsa/companies/${c.slug}`, 0.7)),
     at("/foundations", 0.7),
     at("/python", 0.7),
-    at("/notes", 0.5),
-    at("/revise", 0.5),
     ...c.weeks.map((w) => at(`/week/${w.number}`, 0.6)),
     ...c.weeks.slice(0, PRERENDER_WEEKS).flatMap((w) =>
       w.days.map((d) => at(`/day/${w.number}/${d.numberInWeek}`, 0.6)),

@@ -6,7 +6,7 @@ import { allScenarios, DOMAIN_LABEL } from "@/lib/debug";
 import "../debug.css";
 
 export const metadata: Metadata = {
-  title: "Cases",
+  title: { absolute: "Debugging interview practice: 42 broken Python programs" },
   description:
     "Practice the AI-enabled debugging interview: find the bug, review what an agent did, and learn what to do better.",
 };

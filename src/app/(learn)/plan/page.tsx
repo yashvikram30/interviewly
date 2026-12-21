@@ -3,7 +3,9 @@ import Link from "next/link";
 import { getCurriculum } from "@/lib/curriculum";
 import { DSA_ENABLED } from "@/lib/day-steps";
 
-export const metadata: Metadata = { title: "Course" };
+export const metadata: Metadata = {
+  title: { absolute: "How computers really work: a free 16-week computer science course" },
+};
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
