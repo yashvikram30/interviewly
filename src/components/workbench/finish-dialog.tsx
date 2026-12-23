@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { TestSummary } from "@/lib/debug-report-types";
 import { requestReview } from "@/lib/review-request";
 
 const MIN_EXPLANATION = 20;
@@ -9,29 +10,42 @@ const MIN_EXPLANATION = 20;
 export function FinishDialog({
   scenarioId,
   files,
+  runTests,
   onClose,
 }: {
   scenarioId: string;
   files: Record<string, string>;
+  /** Runs the visible and hidden suites on the final code. */
+  runTests: () => Promise<TestSummary>;
   onClose: () => void;
 }) {
   const router = useRouter();
   const [explanation, setExplanation] = useState("");
+  const [testing, setTesting] = useState(false);
+  // Closing while the tests run would still send you to the report, so the dialog stays until they finish.
+  const close = () => {
+    if (!testing) onClose();
+  };
   const box = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     box.current?.focus();
+  }, []);
+
+  useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !testing) onClose();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, testing]);
 
-  function submit() {
-    if (explanation.trim().length < MIN_EXPLANATION) return;
+  async function submit() {
+    if (testing || explanation.trim().length < MIN_EXPLANATION) return;
+    setTesting(true);
+    const tests = await runTests();
     // The request keeps running in the background; the report page shows its progress.
-    void requestReview(scenarioId, files, explanation);
+    void requestReview(scenarioId, files, explanation, tests);
     router.push(`/debug/${scenarioId}/report`);
   }
 
@@ -39,7 +53,7 @@ export function FinishDialog({
     <div
       className="wb-modal"
       role="presentation"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      onMouseDown={(e) => e.target === e.currentTarget && close()}
     >
       <form
         className="wb-dialog"
@@ -48,7 +62,7 @@ export function FinishDialog({
         aria-labelledby="wb-finish-h"
         onSubmit={(e) => {
           e.preventDefault();
-          submit();
+          void submit();
         }}
       >
         <h2 id="wb-finish-h">Finish this round</h2>
@@ -66,15 +80,15 @@ export function FinishDialog({
           onChange={(e) => setExplanation(e.target.value)}
         />
         <div className="wb-dialog-actions">
-          <button type="button" className="wb-btn" onClick={onClose}>
+          <button type="button" className="wb-btn" onClick={close} disabled={testing}>
             Keep working
           </button>
           <button
             type="submit"
             className="wb-btn is-primary"
-            disabled={explanation.trim().length < MIN_EXPLANATION}
+            disabled={testing || explanation.trim().length < MIN_EXPLANATION}
           >
-            Get my review
+            {testing ? "Running tests…" : "Get my review"}
           </button>
         </div>
         {explanation.trim().length < MIN_EXPLANATION && (

@@ -30,6 +30,10 @@ export type Report = {
 /** Course days to revisit for one concept, from the verified map. */
 export type CourseRec = { tag: string; label: string; days: { href: string; label: string }[] };
 
+export type SuiteTally = { ok: boolean; passed: number; total: number };
+/** What Submit's own test run found on the final code. */
+export type TestSummary = { visible: SuiteTally; hidden: SuiteTally };
+
 export type StoredReport = {
   at: number;
   /** "mentor" when the model wrote it, "basic" for the built-in report. */
@@ -38,6 +42,8 @@ export type StoredReport = {
   report: Report;
   course: CourseRec[];
   explanation: string;
+  /** Reviews written before Submit ran the tests have none. */
+  tests?: TestSummary;
   /** The code as it stood when this review was written, so an older review still shows its own changes. */
   files?: Record<string, string>;
   /** What the review was written from: the timeline of that visit and when it began. Older reviews have none. */

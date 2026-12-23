@@ -74,3 +74,20 @@ describe("deriveFacts", () => {
     expect(f.lazyFinish).toBe(false);
   });
 });
+
+describe("the run Submit makes", () => {
+  const events: DebugEvent[] = [
+    { at: 1, type: "edit", file: "a.py", added: 1, removed: 1 },
+    { at: 2, type: "patch-applied", file: "a.py" },
+    { at: 3, type: "run", suite: "all", failingOk: true, regressionOk: true, by: "submit" },
+  ];
+
+  it("decides the outcome without counting as the person's own testing", () => {
+    const facts = deriveFacts(events, 0);
+    expect(facts.submitRun).toEqual({ failingOk: true, regressionOk: true });
+    expect(facts.firstRunMs).toBeNull();
+    expect(facts.lastRun).toBeNull();
+    expect(facts.regressionRuns).toBe(0);
+    expect(facts.blindPatches).toBe(1);
+  });
+});

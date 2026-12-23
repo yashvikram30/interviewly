@@ -249,7 +249,9 @@ export function DebugList({ scenarios, labels }: { scenarios: Item[]; labels: Re
                       {allReports(chats[s.id]).length > 1 ? `s (${allReports(chats[s.id]).length})` : ""}
                     </Link>
                   )}
-                  {review && <span>{review.correct ? "Right call" : "Missed it"}</span>}
+                  {review && (
+                    <Link href={`/debug/${s.id}/review`}>{review.correct ? "Right call" : "Missed it"}</Link>
+                  )}
                   {!chats[s.id]?.report && !review && <span className="c-none">None</span>}
                 </td>
                 <td className="c-act">

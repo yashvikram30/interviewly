@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseUnittest, prettyTestName } from "./unittest-report";
+import { parseUnittest, prettyTestName, tally } from "./unittest-report";
 
 const OUTPUT = `test_corridor (test_regression.Regression.test_corridor) ... ok
 test_detour_around_wall (test_regression.Regression.test_detour_around_wall) ... FAIL
@@ -31,5 +31,12 @@ describe("prettyTestName", () => {
   it("drops the prefix and the underscores", () => {
     expect(prettyTestName("test_goal_walled_off")).toBe("goal walled off");
     expect(prettyTestName("test")).toBe("test");
+  });
+});
+
+describe("tally", () => {
+  it("counts the tests that passed", () => {
+    const output = "test_a (m.C.test_a) ... ok\ntest_b (m.C.test_b) ... FAIL";
+    expect(tally({ ok: false, output })).toEqual({ ok: false, passed: 1, total: 2 });
   });
 });

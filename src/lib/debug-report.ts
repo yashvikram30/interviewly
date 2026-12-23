@@ -33,6 +33,7 @@ export const eventSchema = z.discriminatedUnion("type", [
     suite: z.enum(["failing", "all"]),
     failingOk: z.boolean(),
     regressionOk: z.boolean().optional(),
+    by: z.literal("submit").optional(),
   }),
   z.object({ type: z.literal("patch-applied"), at, file: text(80) }),
   z.object({ type: z.literal("terminal"), at, code: text(500) }),
@@ -122,7 +123,9 @@ export function buildBasicReport(scenario: Scenario, round: RoundSummary): Repor
   const { facts, added, removed, explanation } = round;
   const changed = added + removed;
   const last = facts.lastRun;
-  const solved = !!last && last.failingOk && last.regressionOk === true;
+  const verified = !!last && last.failingOk && last.regressionOk === true;
+  const final = facts.submitRun;
+  const solved = final ? final.failingOk && final.regressionOk === true : verified;
   const d = {} as Report["dimensions"];
   const set = (k: DimensionKey, r: Rating, evidence: string) => (d[k] = { rating: r, evidence });
 
@@ -161,7 +164,9 @@ export function buildBasicReport(scenario: Scenario, round: RoundSummary): Repor
     );
 
   if (!last) set("verify", "weak", "You never ran the tests.");
-  else if (solved)
+  else if (verified && !solved)
+    set("verify", "weak", "You changed the code after your last full run, and the final version fails.");
+  else if (verified)
     set(
       "verify",
       "strong",
@@ -211,7 +216,7 @@ export function buildBasicReport(scenario: Scenario, round: RoundSummary): Repor
     improvements.push("Finish by explaining the root cause and why your change fixes it.");
 
   return {
-    summary: `${solved ? "You solved it" : "You did not finish it"} in ${clock(facts.durationMs)}${changed ? ` with a +${added} −${removed} change` : ""}${solved ? " and checked it against both suites" : ""}.`,
+    summary: `${solved ? "You solved it" : "You did not finish it"} in ${clock(facts.durationMs)}${changed ? ` with a +${added} −${removed} change` : ""}${solved && verified ? " and checked it against both suites" : ""}.`,
     dimensions: d,
     strengths: strengths.slice(0, 4),
     improvements: improvements.slice(0, 5),

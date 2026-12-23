@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { revealAnswer } from "@/app/(debug)/debug/actions";
 import type { AnswerKey, PublicScenario } from "@/lib/debug";
 import { runSuite, type SuiteResult } from "@/lib/debug-sandbox";
@@ -37,6 +37,20 @@ export function ReviewClient({ scenario }: { scenario: PublicScenario }) {
   const [notes, setNotes] = useState("");
   const [key, setKey] = useState<AnswerKey | null>(null);
   const [error, setError] = useState("");
+  const [again, setAgain] = useState(false);
+  // A saved review is shown again after a reload. The answer is not stored, so it is fetched.
+  const shown = again ? undefined : saved;
+
+  useEffect(() => {
+    if (!shown || key) return;
+    let live = true;
+    void revealAnswer(scenario.id).then((a) => {
+      if (live && a) setKey(a);
+    });
+    return () => {
+      live = false;
+    };
+  }, [shown, key, scenario.id]);
 
   async function run(i: number) {
     const fix = turns[i].fix;
@@ -55,6 +69,7 @@ export function ReviewClient({ scenario }: { scenario: PublicScenario }) {
     const answer = await revealAnswer(scenario.id);
     if (!answer) return setError("Could not load the answer. Try again.");
     setKey(answer);
+    setAgain(false);
     recordReview(scenario.id, {
       at: Date.now(),
       accepted: approve,
@@ -64,7 +79,12 @@ export function ReviewClient({ scenario }: { scenario: PublicScenario }) {
     });
   }
 
-  const correct = key ? approve === (key.kind === "correct") : false;
+  function reviewAgain() {
+    setAgain(true);
+    setKey(null);
+    setApprove(null);
+    setNotes("");
+  }
 
   return (
     <div className="dbg-split">
@@ -107,13 +127,20 @@ export function ReviewClient({ scenario }: { scenario: PublicScenario }) {
 
         <section className="dbg-verdict" aria-labelledby="dbg-verdict-h">
           <h2 id="dbg-verdict-h">Your review</h2>
-          {key ? (
+          {key && shown ? (
             <div className="dbg-reveal" role="status">
-              <p className={"dbg-outcome " + (correct ? "is-pass" : "is-fail")}>
-                <span aria-hidden="true">{correct ? "✓" : "✗"}</span>
-                {correct ? "Right call." : "Not quite."} You {approve ? "approved" : "asked for changes on"} a
-                fix that was {key.kind === "correct" ? "sound" : "flawed"}.
+              <p className={"dbg-outcome " + (shown.correct ? "is-pass" : "is-fail")}>
+                <span aria-hidden="true">{shown.correct ? "✓" : "✗"}</span>
+                {shown.correct ? "Right call." : "Not quite."} You{" "}
+                {shown.accepted ? "approved" : "asked for changes on"} a fix that was{" "}
+                {key.kind === "correct" ? "sound" : "flawed"}.
               </p>
+              {shown.notes && (
+                <>
+                  <h3>Your comment</h3>
+                  <p>{shown.notes}</p>
+                </>
+              )}
               <h3>What a careful reviewer flags</h3>
               <p>{key.verdict}</p>
               <h3>Root cause</h3>
@@ -127,6 +154,9 @@ export function ReviewClient({ scenario }: { scenario: PublicScenario }) {
                   </div>
                 ))}
               </dl>
+              <button type="button" className="dbg-btn" onClick={reviewAgain}>
+                Review again
+              </button>
             </div>
           ) : (
             <form

@@ -1,5 +1,5 @@
 "use client";
-import type { StoredReport } from "./debug-report-types";
+import type { StoredReport, TestSummary } from "./debug-report-types";
 import { addEvent, type DebugEvent } from "./debug-session";
 import { createLocalStore, useLocalStore } from "./local-store";
 
@@ -90,7 +90,7 @@ export type Chat = {
   /** Earlier reports for this case, newest first, kept when a new review replaces `report`. */
   history?: StoredReport[];
   /** A review being written (or that failed), so the report page can show progress or an error. */
-  review?: { at: number; explanation: string; error?: string };
+  review?: { at: number; explanation: string; tests?: TestSummary; error?: string };
 };
 export type Chats = Record<string, Chat>;
 
@@ -152,6 +152,7 @@ export function normalizeChats(raw: unknown): Chats {
         ? {
             at: rv.at,
             explanation: rv.explanation.slice(0, 1500),
+            ...(rv.tests?.visible && rv.tests.hidden ? { tests: rv.tests } : {}),
             ...(typeof rv.error === "string" ? { error: rv.error.slice(0, 300) } : {}),
           }
         : undefined;

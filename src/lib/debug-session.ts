@@ -4,7 +4,7 @@ export type DebugEvent = { at: number } & (
   | { type: "chat-user"; phase: "explore" | "fix"; text: string; hypothesis?: string }
   | { type: "chat-agent"; text: string; patches: string[] }
   | { type: "edit"; file: string; added: number; removed: number }
-  | { type: "run"; suite: "failing" | "all"; failingOk: boolean; regressionOk?: boolean }
+  | { type: "run"; suite: "failing" | "all"; failingOk: boolean; regressionOk?: boolean; by?: "submit" }
   | { type: "patch-applied"; file: string }
   | { type: "terminal"; code: string }
   | { type: "finish" }
@@ -31,7 +31,9 @@ export type Facts = {
   blindPatches: number;
   regressionRuns: number;
   terminalCommands: number;
-  /** The result of the last test run, if there was one. */
+  /** The run Submit makes by itself on the final code. It decides solved, but is not a run the person made. */
+  submitRun: { failingOk: boolean; regressionOk?: boolean } | null;
+  /** The result of the last test run the person made, if there was one. */
   lastRun: { failingOk: boolean; regressionOk?: boolean } | null;
   /** The failing test passes but the regression suite fails, or was never run. */
   lazyFinish: boolean;
@@ -40,7 +42,12 @@ export type Facts = {
 
 /** The measurable parts of how a round went: grounded facts for the report, not opinions. */
 export function deriveFacts(events: DebugEvent[], started: number): Facts {
-  const runs = events.filter((e) => e.type === "run");
+  const runs = events.filter((e) => e.type === "run" && !e.by);
+  const submitted = events.findLast((e) => e.type === "run" && e.by === "submit");
+  const submitRun =
+    submitted?.type === "run"
+      ? { failingOk: submitted.failingOk, regressionOk: submitted.regressionOk }
+      : null;
   const firstRun = runs[0];
   const firstFix = events.findIndex((e) => e.type === "chat-user" && e.phase === "fix");
   const countEdits = (list: DebugEvent[]) => list.filter((e) => e.type === "edit").length;
@@ -51,7 +58,7 @@ export function deriveFacts(events: DebugEvent[], started: number): Facts {
     if (e.type === "patch-applied") {
       if (pending) blind++;
       pending = true;
-    } else if (e.type === "run") pending = false;
+    } else if (e.type === "run" && !e.by) pending = false;
   }
   if (pending) blind++;
 
@@ -68,6 +75,7 @@ export function deriveFacts(events: DebugEvent[], started: number): Facts {
     blindPatches: blind,
     regressionRuns: runs.filter((e) => e.type === "run" && e.suite === "all").length,
     terminalCommands: events.filter((e) => e.type === "terminal").length,
+    submitRun,
     lastRun,
     lazyFinish: !!lastRun && lastRun.failingOk && lastRun.regressionOk !== true,
     durationMs: events.length ? events[events.length - 1].at - started : 0,
@@ -86,7 +94,7 @@ export const describeEvent = (e: DebugEvent): string => {
     case "edit":
       return `edited ${e.file} (+${e.added} −${e.removed} compared with the original)`;
     case "run":
-      return `ran ${e.suite === "all" ? "all tests" : "the failing test"}: failing test ${e.failingOk ? "passes" : "fails"}${e.regressionOk === undefined ? "" : `, regression suite ${e.regressionOk ? "passes" : "fails"}`}`;
+      return `${e.by ? "on submit, the app ran" : "ran"} ${e.suite === "all" ? "all tests" : "the failing test"}: failing test ${e.failingOk ? "passes" : "fails"}${e.regressionOk === undefined ? "" : `, regression suite ${e.regressionOk ? "passes" : "fails"}`}`;
     case "patch-applied":
       return `applied the assistant's patch to ${e.file}`;
     case "terminal":

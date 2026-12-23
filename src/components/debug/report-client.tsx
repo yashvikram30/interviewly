@@ -4,10 +4,11 @@ import { useSession } from "next-auth/react";
 import { useState } from "react";
 import { revealAnswer } from "@/app/(debug)/debug/actions";
 import type { AnswerKey } from "@/lib/debug";
-import { DIMENSIONS, type Rating, type Suggestion } from "@/lib/debug-report-types";
+import { DIMENSIONS, type Rating, type Suggestion, type SuiteTally } from "@/lib/debug-report-types";
 import { describeEvent } from "@/lib/debug-session";
 import { requestReview } from "@/lib/review-request";
 import { useNowSeconds } from "@/components/workbench/use-now";
+import { useDebug } from "@/lib/debug-store";
 import { allReports, useChats, useDrafts } from "@/lib/workbench-store";
 import { GoogleButton } from "../signin-buttons";
 import { ReportSkeleton } from "./report-skeleton";
@@ -38,6 +39,8 @@ const clock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
+const score = (t: SuiteTally) => (t.total ? `${t.passed}/${t.total}` : t.ok ? "passed" : "failed");
+
 /** Search links, never the model's own URLs, which could be wrong. */
 const searchHref = (s: Suggestion) =>
   s.kind === "video"
@@ -58,6 +61,7 @@ export function ReportClient({
 }) {
   const chat = useChats()[id];
   const draft = useDrafts()[id];
+  const solve = useDebug().solves[id];
   const [key, setKey] = useState<AnswerKey | null>(null);
   const reports = allReports(chat);
   const stored = at === undefined ? chat?.report : reports.find((r) => r.at === at);
@@ -76,6 +80,7 @@ export function ReportClient({
         id,
         Object.fromEntries(Object.keys(original).map((f) => [f, draft?.files[f] ?? original[f]])),
         pending.explanation,
+        pending.tests,
       );
     return (
       <>
@@ -125,7 +130,7 @@ export function ReportClient({
   const started = stored.started ?? chat?.started ?? 0;
   const asked = events?.filter((e) => e.type === "chat-user").length ?? 0;
   const applied = events?.filter((e) => e.type === "patch-applied").length ?? 0;
-  const runs = events?.filter((e) => e.type === "run").length ?? 0;
+  const runs = events?.filter((e) => e.type === "run" && !e.by).length ?? 0;
   const last = events?.[events.length - 1];
   const glance: [string, string | number][] = [
     ["Time", last ? clock(last.at - started) : "–"],
@@ -148,10 +153,29 @@ export function ReportClient({
           <GoogleButton label="Sign in for the mentor review" />
         </div>
       )}
+      {isLatest && solve && solve.at > stored.at && (
+        <p className="dbg-note" role="note">
+          You passed all tests after this review was written.{" "}
+          <Link className="dbg-link" href={`/debug/${id}`}>
+            Submit again
+          </Link>{" "}
+          to update it.
+        </p>
+      )}
       <header className="dbg-hero">
         <p className="dbg-hero-kicker">
           {topic.concept} <span aria-hidden="true">·</span> {topic.domain}
         </p>
+        {stored.tests && (
+          <p
+            className={
+              "dbg-outcome " + (stored.tests.visible.ok && stored.tests.hidden.ok ? "is-pass" : "is-fail")
+            }
+          >
+            Visible tests {score(stored.tests.visible)} <span aria-hidden="true">·</span> Hidden tests{" "}
+            {score(stored.tests.hidden)}
+          </p>
+        )}
         <p className="dbg-hero-summary">{report.summary}</p>
         <ul className="dbg-tally" aria-label="Ratings at a glance">
           {TALLY.map((r) => (
@@ -360,6 +384,9 @@ export function ReportClient({
       <p className="dbg-report-actions">
         <Link className="dbg-btn" href="/debug">
           All cases
+        </Link>
+        <Link className="dbg-link" href={`/debug/${id}`}>
+          Submit again
         </Link>
         {reports.length > 1 && (
           <Link className="dbg-link" href={`/debug/${id}/reviews`}>

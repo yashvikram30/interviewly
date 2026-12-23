@@ -20,3 +20,9 @@ export function parseUnittest(output: string): TestLine[] {
 
 /** test_goal_walled_off -> "goal walled off". */
 export const prettyTestName = (name: string) => name.replace(/^test_?/, "").replace(/_/g, " ") || name;
+
+/** How many tests of one run passed. Both counts are 0 when the run never got as far as the tests. */
+export function tally(r: { ok: boolean; output: string }) {
+  const tests = parseUnittest(r.output);
+  return { ok: r.ok, passed: tests.filter((t) => t.status === "pass").length, total: tests.length };
+}

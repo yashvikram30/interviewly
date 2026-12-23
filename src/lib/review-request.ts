@@ -1,4 +1,4 @@
-import type { StoredReport } from "./debug-report-types";
+import type { StoredReport, TestSummary } from "./debug-report-types";
 import { getChat, MAX_HISTORY, recordEvent, updateChat } from "./workbench-store";
 
 const inflight = new Set<string>();
@@ -8,7 +8,12 @@ const inflight = new Set<string>();
  * page can show a loading state (or the error) while this runs, and it keeps running after the dialog that
  * started it is gone.
  */
-export async function requestReview(scenarioId: string, files: Record<string, string>, explanation: string) {
+export async function requestReview(
+  scenarioId: string,
+  files: Record<string, string>,
+  explanation: string,
+  tests?: TestSummary,
+) {
   if (inflight.has(scenarioId)) return;
   inflight.add(scenarioId);
   const text = explanation.trim();
@@ -16,11 +21,11 @@ export async function requestReview(scenarioId: string, files: Record<string, st
   if (!getChat(scenarioId)?.events.some((e) => e.type === "finish")) {
     recordEvent(scenarioId, { at: now(), type: "finish" });
   }
-  updateChat(scenarioId, (c) => ({ ...c, review: { at: now(), explanation: text } }));
+  updateChat(scenarioId, (c) => ({ ...c, review: { at: now(), explanation: text, tests } }));
   const fail = (error: string) =>
     updateChat(scenarioId, (c) => ({
       ...c,
-      review: { at: c.review?.at ?? now(), explanation: text, error },
+      review: { at: c.review?.at ?? now(), explanation: text, tests, error },
     }));
   try {
     const chat = getChat(scenarioId);
@@ -44,6 +49,7 @@ export async function requestReview(scenarioId: string, files: Record<string, st
       report: data.report,
       course: data.course ?? [],
       explanation: text,
+      tests,
       files,
       events: chat?.events ?? [],
       started: chat?.started ?? now(),

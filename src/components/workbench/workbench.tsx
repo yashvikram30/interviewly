@@ -12,8 +12,10 @@ import {
 import { toggleTheme } from "@/components/theme-toggle";
 import type { WorkbenchScenario } from "@/lib/debug";
 import { runCode, runSuite, type SuiteResult } from "@/lib/debug-sandbox";
+import type { TestSummary } from "@/lib/debug-report-types";
 import { recordSolve } from "@/lib/debug-store";
 import { diffStats, lineDiff } from "@/lib/line-diff";
+import { tally } from "@/lib/unittest-report";
 import {
   clearDraft,
   resetChatLog,
@@ -30,7 +32,7 @@ import { Diff, TestRun } from "../debug/results";
 import { DebugGuideDialog } from "../debug/debug-guide-dialog";
 import { ChatPanel } from "./chat-panel";
 import { FinishDialog } from "./finish-dialog";
-import { MoreMenu, RunSplit } from "./title-menus";
+import { MoreMenu } from "./title-menus";
 import { Editor } from "./editor";
 import { Splitter } from "./splitter";
 import { Terminal } from "./terminal";
@@ -157,6 +159,23 @@ export function Workbench({ scenario }: { scenario: WorkbenchScenario }) {
     if (failing.ok && regression?.ok) recordSolve(scenario.id, Date.now() - started);
   }
 
+  /** Submit's own run: both suites on the code being submitted, whatever was or was not run before. */
+  async function runForSubmit(): Promise<TestSummary> {
+    const failing = await runSuite(files, scenario, "test_failing");
+    const regression = await runSuite(files, scenario, "test_regression");
+    setResults({ failing, regression });
+    recordEvent(scenario.id, {
+      at: Date.now(),
+      type: "run",
+      suite: "all",
+      failingOk: failing.ok,
+      regressionOk: regression.ok,
+      by: "submit",
+    });
+    if (failing.ok && regression.ok) recordSolve(scenario.id, Date.now() - started);
+    return { visible: tally(failing), hidden: tally(regression) };
+  }
+
   // Run shortcuts also work when focus is outside the editor. The editor handles its own and prevents default.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -273,7 +292,24 @@ export function Workbench({ scenario }: { scenario: WorkbenchScenario }) {
             { label: "Switch theme", onSelect: toggleTheme },
           ]}
         />
-        <RunSplit disabled={!!running} onRun={() => void run(false)} onRunAll={() => void run(true)} />
+        <button
+          type="button"
+          className="wb-btn is-run"
+          onClick={() => void run(false)}
+          disabled={!!running}
+          title="Run the failing test (Ctrl+Enter)"
+        >
+          Run
+        </button>
+        <button
+          type="button"
+          className="wb-btn"
+          onClick={() => void run(true)}
+          disabled={!!running}
+          title="Run the failing test and the hidden tests (Ctrl+Shift+Enter)"
+        >
+          Run all tests
+        </button>
         <button
           type="button"
           className="wb-btn is-submit"
@@ -483,7 +519,12 @@ export function Workbench({ scenario }: { scenario: WorkbenchScenario }) {
       </div>
 
       {finishing && (
-        <FinishDialog scenarioId={scenario.id} files={files} onClose={() => setFinishing(false)} />
+        <FinishDialog
+          scenarioId={scenario.id}
+          files={files}
+          runTests={runForSubmit}
+          onClose={() => setFinishing(false)}
+        />
       )}
 
       {guideOpen && <DebugGuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />}

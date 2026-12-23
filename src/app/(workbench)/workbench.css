@@ -593,6 +593,12 @@ a.wb-btn {
   .wb-title .wb-clock {
     display: none;
   }
+  .wb-title {
+    gap: 6px;
+  }
+  .wb-btn.is-submit {
+    padding: 0 16px;
+  }
   .wb-mtabs {
     display: flex;
     background: var(--bg-soft);
@@ -682,25 +688,10 @@ button.wb-clock:hover {
   font-size: 20px;
   line-height: 1;
 }
-.wb-more,
-.wb-split-btn {
+.wb-more {
   position: relative;
   display: flex;
   flex: none;
-}
-.wb-split-btn .wb-btn.is-run:first-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  padding: 0 16px;
-}
-.wb-split-btn .wb-btn.is-caret {
-  width: 30px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  margin-left: -2px;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
 }
 .wb-btn.is-run {
   min-height: 38px;
