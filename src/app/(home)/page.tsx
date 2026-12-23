@@ -58,18 +58,18 @@ export default async function PlatformHome() {
         <div className="plt-wrap">
           <h1>Ace interviews in the AI era.</h1>
           <p className="plt-sub">
-            DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a {Math.round(days.length / 4)}-week
-            course on how computers work.
+            Fix broken programs with an AI assistant beside you, then judge the patches an agent writes. {cases} cases,
+            run in your browser.
           </p>
           <div className="plt-cta">
-            <Link className="btn primary big" href="/dsa/companies">
-              Company-wise problems
-            </Link>
-            <Link className="btn big" href="/debug">
+            <Link className="btn primary big" href="/debug">
               Fix a broken program
             </Link>
+            <Link className="btn big" href="/dsa/companies">
+              Company-wise problems
+            </Link>
           </div>
-          <p className="plt-fine">Free. No sign-in needed for company lists.</p>
+          <p className="plt-fine">Free. No sign-in needed to start.</p>
         </div>
         <div className="plt-wrap plt-demo-wrap">
           <PatchReview />
@@ -82,16 +82,16 @@ export default async function PlatformHome() {
         <div className="plt-wrap">
           <dl className="plt-proof-list">
             <div>
+              <dt>{cases}</dt>
+              <dd>broken programs to debug</dd>
+            </div>
+            <div>
               <dt>{days.length}</dt>
               <dd>days of lessons and builds</dd>
             </div>
             <div>
               <dt>{QUESTIONS.length}</dt>
               <dd>revision questions</dd>
-            </div>
-            <div>
-              <dt>{cases}</dt>
-              <dd>broken programs to debug</dd>
             </div>
             <div>
               <dt>Free</dt>
@@ -103,36 +103,44 @@ export default async function PlatformHome() {
 
       <section className="plt-row plt-row-flip">
         <div className="plt-wrap plt-row-grid">
-          <div className="plt-mock plt-co-list">
-            <div className="plt-mock-bar">
-              <b>Most asked</b>
-              <span>{companyCount} companies</span>
+          <div className="plt-mock plt-bench" aria-hidden="true">
+            <div className="plt-tabs">
+              <span className="on">store.py</span>
+              <span>service.py</span>
+              <span>test_failing.py</span>
+              <span className="plt-run">Run failing test</span>
             </div>
-            {topCompanies.slice(0, 6).map((co) => (
-              <Link key={co.slug} href={`/dsa/companies/${co.slug}`} className="plt-day-row">
-                <span className="plt-sheet-dot is-yellow" />
-                <span>
-                  <b>{co.name}</b>
-                  <small>{co.total} LeetCode questions</small>
-                </span>
-                <span className="plt-count">Open</span>
-              </Link>
-            ))}
+            <pre>
+              <code>
+                {`def write(self, account_id, balance, expected_version):
+    row = self._rows[account_id]
+    row["balance"] = balance
+    row["version"] += 1`}
+              </code>
+            </pre>
+            <div className="plt-term">
+              <span className="bad">FAIL</span> test_no_withdrawal_is_lost
+              <br />
+              AssertionError: 70 != 20
+            </div>
+            <div className="plt-assist">
+              <b>Assistant</b> Say what you think is wrong first. Then I can help.
+            </div>
           </div>
           <div className="plt-copy">
-            <h2>Practise the problems your target company actually asks.</h2>
+            <h2>Practice the debugging round, with an assistant in the room.</h2>
             <p>
-              Pick from {companyCount} companies and see every LeetCode problem each one has asked, when it was last
-              asked, and which topics to focus on.
+              You get broken code and a failing test, the way an AI-enabled interview hands it to you. Fix it
+              in an editor that runs Python in your browser, then see what you missed.
             </p>
             <ul>
-              <li>Filter by difficulty, topic and how recently a problem came up.</li>
-              <li>Track each problem with colours and scheduled reviews, or plain checkmarks.</li>
-              <li>Free, and no sign-in needed to browse.</li>
+              <li>The assistant will not write the fix until you say what you think is wrong.</li>
+              <li>A hidden regression suite checks that you did not break something else.</li>
+              <li>Or read an agent&apos;s patch, run it, and decide whether to approve it.</li>
             </ul>
             <p>
-              <Link className="plt-link" href="/dsa/companies">
-                Browse all {companyCount} companies
+              <Link className="plt-link" href="/debug">
+                Browse the {cases} cases
               </Link>
             </p>
           </div>
@@ -187,52 +195,6 @@ export default async function PlatformHome() {
 
       <section className="plt-row plt-row-flip">
         <div className="plt-wrap plt-row-grid">
-          <div className="plt-mock plt-bench" aria-hidden="true">
-            <div className="plt-tabs">
-              <span className="on">store.py</span>
-              <span>service.py</span>
-              <span>test_failing.py</span>
-              <span className="plt-run">Run failing test</span>
-            </div>
-            <pre>
-              <code>
-                {`def write(self, account_id, balance, expected_version):
-    row = self._rows[account_id]
-    row["balance"] = balance
-    row["version"] += 1`}
-              </code>
-            </pre>
-            <div className="plt-term">
-              <span className="bad">FAIL</span> test_no_withdrawal_is_lost
-              <br />
-              AssertionError: 70 != 20
-            </div>
-            <div className="plt-assist">
-              <b>Assistant</b> Say what you think is wrong first. Then I can help.
-            </div>
-          </div>
-          <div className="plt-copy">
-            <h2>Practice the debugging round, with an assistant in the room.</h2>
-            <p>
-              You get broken code and a failing test, the way an AI-enabled interview hands it to you. Fix it
-              in an editor that runs Python in your browser, then see what you missed.
-            </p>
-            <ul>
-              <li>The assistant will not write the fix until you say what you think is wrong.</li>
-              <li>A hidden regression suite checks that you did not break something else.</li>
-              <li>Or read an agent&apos;s patch, run it, and decide whether to approve it.</li>
-            </ul>
-            <p>
-              <Link className="plt-link" href="/debug">
-                Browse the {cases} cases
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="plt-row">
-        <div className="plt-wrap plt-row-grid">
           <div className="plt-copy">
             <h2>Never forget a DSA pattern you already solved.</h2>
             <p>
@@ -269,6 +231,44 @@ export default async function PlatformHome() {
                 <span className="plt-count">Solve</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="plt-row">
+        <div className="plt-wrap plt-row-grid">
+          <div className="plt-mock plt-co-list">
+            <div className="plt-mock-bar">
+              <b>Most asked</b>
+              <span>{companyCount} companies</span>
+            </div>
+            {topCompanies.slice(0, 6).map((co) => (
+              <Link key={co.slug} href={`/dsa/companies/${co.slug}`} className="plt-day-row">
+                <span className="plt-sheet-dot is-yellow" />
+                <span>
+                  <b>{co.name}</b>
+                  <small>{co.total} LeetCode questions</small>
+                </span>
+                <span className="plt-count">Open</span>
+              </Link>
+            ))}
+          </div>
+          <div className="plt-copy">
+            <h2>Practise the problems your target company actually asks.</h2>
+            <p>
+              Pick from {companyCount} companies and see every LeetCode problem each one has asked, when it was last
+              asked, and which topics to focus on.
+            </p>
+            <ul>
+              <li>Filter by difficulty, topic and how recently a problem came up.</li>
+              <li>Track each problem with colours and scheduled reviews, or plain checkmarks.</li>
+              <li>Free, and no sign-in needed to browse.</li>
+            </ul>
+            <p>
+              <Link className="plt-link" href="/dsa/companies">
+                Browse all {companyCount} companies
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -351,7 +351,7 @@ export default async function PlatformHome() {
         <div className="plt-wrap plt-foot-grid">
           <p className="plt-foot-brand">
             <b>Interviewly</b>
-            <span>Practise DSA, machine coding, AI-enabled debugging and CS fundamentals.</span>
+            <span>Practise AI-enabled debugging, DSA, machine coding and CS fundamentals.</span>
           </p>
           <nav aria-label="Learn">
             <h2>Learn</h2>

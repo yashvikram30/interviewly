@@ -1,6 +1,6 @@
 # Interviewly
 
-**Practise all four interview rounds.** DSA with scheduled reviews, timed machine coding, AI-enabled debugging, and a 16-week course on how computers work. Free and open source.
+**Practise all four interview rounds.** Fix broken programs with an AI assistant and judge an agent's patches. Also DSA with scheduled reviews, timed machine coding and a 16-week course on how computers work. Free and open source.
 
 **[interviewly.app](https://interviewly.app)** · [Try a broken case](https://interviewly.app/debug) · [See the course](https://interviewly.app/plan)
 

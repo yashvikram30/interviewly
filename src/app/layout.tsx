@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · Interviewly",
   },
   description:
-    "Practise every software interview round for free: Striver's 180 DSA problems with scheduled reviews, a machine coding course, AI-enabled debugging cases, and a 16-week computer science course.",
+    "Practise the AI-enabled coding interview for free: fix broken programs with an AI assistant and review an agent's patches. Also DSA, machine coding and a computer science course.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary_large_image" },
